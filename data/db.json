@@ -1,0 +1,2310 @@
+{
+  "tables": [
+    {
+      "id": 1,
+      "name": "Bàn 1",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": 2,
+      "name": "Bàn 2",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": 3,
+      "name": "Bàn 3",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": 4,
+      "name": "Bàn 4",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "id": 5,
+      "name": "Bàn 5",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 1
+    },
+    {
+      "id": 6,
+      "name": "Bàn 6",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 1
+    },
+    {
+      "id": 7,
+      "name": "Bàn 7",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "id": 8,
+      "name": "Bàn 8",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": 9,
+      "name": "Bàn 9",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": 13,
+      "name": "Mang về 1",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": 14,
+      "name": "Mang về 2",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": 15,
+      "name": "Mang về 3",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": 16,
+      "name": "Mang về 4",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": 17,
+      "name": "Mang về 5",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": 18,
+      "name": "Mang về 6",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": 19,
+      "name": "Mang về 7",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": 20,
+      "name": "Mang về 8",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "id": 21,
+      "name": "Mang về 9",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 3
+    },
+    {
+      "id": 22,
+      "name": "Mang về 10",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "id": 23,
+      "name": "Mang về 11",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": 24,
+      "name": "Mang về 12",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "id": 25,
+      "name": "Mang về 13",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 4
+    },
+    {
+      "id": 26,
+      "name": "Mang về 14",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 4
+    },
+    {
+      "id": 27,
+      "name": "Mang về 15",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 4
+    },
+    {
+      "id": 28,
+      "name": "Mang về 16",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 5
+    },
+    {
+      "id": 29,
+      "name": "Mang về 17",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 5
+    },
+    {
+      "id": 30,
+      "name": "Mang về 18",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 5
+    },
+    {
+      "id": 31,
+      "name": "Mang về 19",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 5
+    },
+    {
+      "id": 32,
+      "name": "Mang về 20",
+      "zone": "Mang về",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 5
+    },
+    {
+      "id": 33,
+      "name": "Ship 1",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 5
+    },
+    {
+      "id": 34,
+      "name": "Ship 2",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 6
+    },
+    {
+      "id": 35,
+      "name": "Ship 3",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "id": 36,
+      "name": "Ship 4",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 6
+    },
+    {
+      "id": 37,
+      "name": "Ship 5",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 6
+    },
+    {
+      "id": 38,
+      "name": "Ship 6",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 6
+    },
+    {
+      "id": 39,
+      "name": "Ship 7",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 6
+    },
+    {
+      "id": 40,
+      "name": "Ship 8",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 7
+    },
+    {
+      "id": 41,
+      "name": "Ship 9",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 7
+    },
+    {
+      "id": 42,
+      "name": "Ship 10",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 7
+    },
+    {
+      "id": 43,
+      "name": "Ship 11",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "id": 44,
+      "name": "Ship 12",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "id": 45,
+      "name": "Ship 13",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 7
+    },
+    {
+      "id": 46,
+      "name": "Ship 14",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 8
+    },
+    {
+      "id": 47,
+      "name": "Ship 15",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 8
+    },
+    {
+      "id": 48,
+      "name": "Đến Ăn",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 8
+    },
+    {
+      "id": 49,
+      "name": "Đến Ăn 1",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "id": 50,
+      "name": "Đến Ăn 2",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 8
+    },
+    {
+      "id": 51,
+      "name": "Đến Ăn 3",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 8
+    },
+    {
+      "id": 52,
+      "name": "Đặt Trước Ship",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 9
+    },
+    {
+      "id": 53,
+      "name": "Bàn 7 ghép",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 9
+    },
+    {
+      "id": 54,
+      "name": "Bàn 8 ghép",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 9
+    },
+    {
+      "id": 55,
+      "name": "bàn 9 ghép",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "id": 56,
+      "name": "PHÒNG BÊN 01",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 9
+    },
+    {
+      "id": 57,
+      "name": "PHÒNG BÊN 02",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 9
+    },
+    {
+      "id": 58,
+      "name": "PHÒNG BÊN 03",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 10
+    },
+    {
+      "id": 59,
+      "name": "PHÒNG BÊN 04",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "id": 60,
+      "name": "PHÒNG BÊN 05",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 10
+    },
+    {
+      "id": 61,
+      "name": "SHIP 16",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 10
+    },
+    {
+      "id": 62,
+      "name": "SHIP 17",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 10
+    },
+    {
+      "id": 63,
+      "name": "SHIP 18",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 10
+    },
+    {
+      "id": 64,
+      "name": "SHIP 19",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "id": 65,
+      "name": "SHIP 20",
+      "zone": "Ship",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 2,
+      "y": 11
+    },
+    {
+      "id": 66,
+      "name": "PHÒNG BÊN 06",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "id": 67,
+      "name": "PHÒNG BÊN 07",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": 70,
+      "name": "10h-12h",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 5,
+      "y": 11
+    },
+    {
+      "id": 71,
+      "name": "Phòng bên 8",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 6,
+      "y": 11
+    },
+    {
+      "id": 72,
+      "name": "Phòng bên 9",
+      "zone": "Trong nhà",
+      "cap": 4,
+      "type": "Vuông",
+      "note": "",
+      "x": 1,
+      "y": 12
+    }
+  ],
+  "menu": [
+    {
+      "id": 208,
+      "name": "THÊM MIẾNG BÒ BITTET",
+      "cat": "Thêm vị",
+      "price": 50000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 5,
+      "name": "LANG CHIÊN 0,5KG",
+      "cat": "Khác",
+      "price": 50000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 207,
+      "name": "Hambuger Bò",
+      "cat": "Đồ ăn",
+      "price": 50000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 206,
+      "name": "COMBO 199k ( Pizza M + Mỳ Ý Bò Băm )",
+      "cat": "Combo",
+      "price": 199000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 205,
+      "name": "Pizza Núi Lửa",
+      "cat": "Pizza",
+      "price": 225000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 204,
+      "name": "Lang chiên lắc phô mai KG",
+      "cat": "ĐỒ CHIÊN",
+      "price": 110000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 203,
+      "name": "Pizza Mật Ong To",
+      "cat": "Pizza",
+      "price": 195000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 202,
+      "name": "Pizza Mật Ong Vừa",
+      "cat": "Pizza",
+      "price": 160000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 201,
+      "name": "Pizza Mật Ong Nhỏ",
+      "cat": "Pizza",
+      "price": 95000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 200,
+      "name": "PHỤ THU",
+      "cat": "Khác",
+      "price": 20000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 187,
+      "name": "Trà chanh ca",
+      "cat": "Đồ uống",
+      "price": 40000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 182,
+      "name": "Chai coca to",
+      "cat": "Đồ ăn",
+      "price": 50000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 181,
+      "name": "Tokbokki sốt cay",
+      "cat": "Đồ ăn",
+      "price": 100000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 180,
+      "name": "Trà Hồng Đào Kim Quất",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 179,
+      "name": "Trứng ốp",
+      "cat": "Đồ ăn",
+      "price": 10000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 178,
+      "name": "Chicago To",
+      "cat": "Pizza",
+      "price": 230000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 177,
+      "name": "Pizza Thập Cẩm To",
+      "cat": "Pizza",
+      "price": 210000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 176,
+      "name": "Pizza Thập Cẩm Vừa",
+      "cat": "Pizza",
+      "price": 170000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 175,
+      "name": "Pizza Thập Cẩm Nhỏ",
+      "cat": "Pizza",
+      "price": 110000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 156,
+      "name": "Thêm Viền Phô Mai To",
+      "cat": "Đồ ăn",
+      "price": 40000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 155,
+      "name": "Thêm Viền Khoai To",
+      "cat": "Đồ ăn",
+      "price": 30000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 154,
+      "name": "Thêm Viền Khoai Nhỏ",
+      "cat": "Đồ ăn",
+      "price": 10000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 153,
+      "name": "Thêm Viền Khoai Vừa",
+      "cat": "Đồ ăn",
+      "price": 20000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 152,
+      "name": "Thêm Viền Phô Mai Vừa",
+      "cat": "Đồ ăn",
+      "price": 30000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 151,
+      "name": "Combo 95k",
+      "cat": "Combo",
+      "price": 95000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 148,
+      "name": "COMBO 55K",
+      "cat": "Combo",
+      "price": 55000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 147,
+      "name": "Thêm Pate",
+      "cat": "Thêm vị",
+      "price": 10000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 146,
+      "name": "ĐẾ MINI",
+      "cat": "Khác",
+      "price": 10000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 145,
+      "name": "ComBo Mỳ Ý Cấp Đông (3 suất)",
+      "cat": "Đồ ăn",
+      "price": 160000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 152,
+      "name": "Trà Quất",
+      "cat": "Đồ uống",
+      "price": 10000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 45,
+      "name": "Khoai Tây Chiên",
+      "cat": "ĐỒ CHIÊN",
+      "price": 40000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 46,
+      "name": "Khoai Tây Lắc Phô Mai",
+      "cat": "ĐỒ CHIÊN",
+      "price": 40000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 47,
+      "name": "Khoai Lang Chiên",
+      "cat": "ĐỒ CHIÊN",
+      "price": 40000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 48,
+      "name": "Bánh Sữa Chiên",
+      "cat": "ĐỒ CHIÊN",
+      "price": 70000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 49,
+      "name": "Nem Chua Rán",
+      "cat": "ĐỒ CHIÊN",
+      "price": 60000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 50,
+      "name": "Nem Chua Nhân Phô Mai",
+      "cat": "ĐỒ CHIÊN",
+      "price": 70000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 156,
+      "name": "Pate",
+      "cat": "Khác",
+      "price": 100000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 153,
+      "name": "Sinh Tố Chanh Leo",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 151,
+      "name": "bia",
+      "cat": "Đồ uống",
+      "price": 25000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 146,
+      "name": "Nước Gạo HQ",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 145,
+      "name": "COMBO 60K",
+      "cat": "Combo",
+      "price": 60000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 51,
+      "name": "Phô Mai Que",
+      "cat": "ĐỒ CHIÊN",
+      "price": 70000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 52,
+      "name": "Phô Mai Que Lẻ",
+      "cat": "ĐỒ CHIÊN",
+      "price": 7000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 53,
+      "name": "Nem Chua Rán Lẻ",
+      "cat": "ĐỒ CHIÊN",
+      "price": 6000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 54,
+      "name": "Nem Chua Nhân Phô Mai Lẻ",
+      "cat": "ĐỒ CHIÊN",
+      "price": 7000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 55,
+      "name": "Bánh Sữa Chiên Lẻ",
+      "cat": "ĐỒ CHIÊN",
+      "price": 7000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 56,
+      "name": "Khoai Tây Bọc Phô Mai",
+      "cat": "ĐỒ CHIÊN",
+      "price": 45000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 57,
+      "name": "Cánh Gà Chiên",
+      "cat": "ĐỒ CHIÊN",
+      "price": 30000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 58,
+      "name": "Cánh Gà Chua Ngọt",
+      "cat": "ĐỒ CHIÊN",
+      "price": 35000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 59,
+      "name": "Đùi Gà Chiên",
+      "cat": "ĐỒ CHIÊN",
+      "price": 40000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 60,
+      "name": "Đùi Gà Chua Ngọt",
+      "cat": "ĐỒ CHIÊN",
+      "price": 45000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 61,
+      "name": "Gà Popcorn",
+      "cat": "ĐỒ CHIÊN",
+      "price": 85000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 62,
+      "name": "Salad Hoa Quả",
+      "cat": "Đồ uống",
+      "price": 55000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 63,
+      "name": "Salad Rau",
+      "cat": "Đồ uống",
+      "price": 55000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 64,
+      "name": "Bò Bít Tết",
+      "cat": "Đồ ăn",
+      "price": 85000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 65,
+      "name": "Mỳ Ý Bò Băm",
+      "cat": "Đồ ăn",
+      "price": 70000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 66,
+      "name": "Mỳ Ý Hải Sản",
+      "cat": "Đồ ăn",
+      "price": 85000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 67,
+      "name": "Mỳ Hải Sản Sốt Kem",
+      "cat": "Đồ ăn",
+      "price": 95000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 68,
+      "name": "Mỳ Xúc Xích Sốt Kem",
+      "cat": "Đồ ăn",
+      "price": 65000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 69,
+      "name": "Gà Cay Phủ Phô Mai",
+      "cat": "Đồ ăn",
+      "price": 130000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 71,
+      "name": "Xúc Xích Rán",
+      "cat": "ĐỒ CHIÊN",
+      "price": 20000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 72,
+      "name": "Trà Đào",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 73,
+      "name": "Trà Dâu Đào",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 74,
+      "name": "Trà Dâu Chanh Dây",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 75,
+      "name": "Trà Xoài Chanh Dây",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 76,
+      "name": "Trà Xí Muội Bưởi Hồng",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 77,
+      "name": "Matcha Trà Xanh",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 78,
+      "name": "Sinh Tố Dâu Tây",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 79,
+      "name": "Sữa Chua mix Việt Quất",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 80,
+      "name": "Sữa Chua Mix Dâu",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 81,
+      "name": "Sữa Chua Mix Chanh Leo",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 82,
+      "name": "Smoothies Việt Quất",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 83,
+      "name": "Smoothies Dâu",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 84,
+      "name": "Smoothies Nho",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 85,
+      "name": "Smoothies Chanh Leo",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 86,
+      "name": "Soda Mix Việt Quất",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 87,
+      "name": "Soda Mix Dâu",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 88,
+      "name": "Soda Mix Nho",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 89,
+      "name": "Soda Mix Chanh Leo",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 90,
+      "name": "Soda Mix Bạc Hà",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 93,
+      "name": "Chanh Leo",
+      "cat": "Đồ uống",
+      "price": 25000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 94,
+      "name": "Chanh Tươi",
+      "cat": "Đồ uống",
+      "price": 15000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 95,
+      "name": "Bia Sài Gòn",
+      "cat": "Đồ uống",
+      "price": 20000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 96,
+      "name": "Pepsi",
+      "cat": "Đồ uống",
+      "price": 15000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 97,
+      "name": "Coca",
+      "cat": "Đồ uống",
+      "price": 15000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 98,
+      "name": "Nước Cam Lon",
+      "cat": "Đồ uống",
+      "price": 15000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 99,
+      "name": "Nước Lọc",
+      "cat": "Đồ uống",
+      "price": 10000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 100,
+      "name": "Trà Chanh",
+      "cat": "Đồ uống",
+      "price": 10000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 101,
+      "name": "Bánh Gạo Lắc Phô Mai",
+      "cat": "ĐỒ CHIÊN",
+      "price": 40000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 102,
+      "name": "Combo Pizza Mini",
+      "cat": "Combo",
+      "price": 110000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 103,
+      "name": "Combo 70K",
+      "cat": "Combo",
+      "price": 70000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 104,
+      "name": "Combo 85K",
+      "cat": "Combo",
+      "price": 85000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 105,
+      "name": "Tôm Tẩm Bột Chiên",
+      "cat": "ĐỒ CHIÊN",
+      "price": 10000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 106,
+      "name": "Phô Mai",
+      "cat": "Đồ ăn",
+      "price": 27000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 109,
+      "name": "LANG CHIÊN KG",
+      "cat": "ĐỒ CHIÊN",
+      "price": 90000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 111,
+      "name": "Combo 65K",
+      "cat": "Combo",
+      "price": 65000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 112,
+      "name": "Combo 40K",
+      "cat": "Combo",
+      "price": 40000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 113,
+      "name": "Combo 75k",
+      "cat": "Combo",
+      "price": 75000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 118,
+      "name": "Cam tươi",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 117,
+      "name": "Bột phô mai",
+      "cat": "ĐỒ CHIÊN",
+      "price": 50000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 116,
+      "name": "Khoai tây cân",
+      "cat": "ĐỒ CHIÊN",
+      "price": 90000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 138,
+      "name": "Khoai Tây Nghiền",
+      "cat": "Đồ ăn",
+      "price": 20000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 136,
+      "name": "Khoai tây bọc PM",
+      "cat": "ĐỒ CHIÊN",
+      "price": 4000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 135,
+      "name": "COMBO 45K",
+      "cat": "Combo",
+      "price": 45000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 134,
+      "name": "COMBO 50K",
+      "cat": "Combo",
+      "price": 50000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 133,
+      "name": "COMBO5 269K",
+      "cat": "Combo",
+      "price": 269000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 131,
+      "name": "COMBO3 189K",
+      "cat": "Combo",
+      "price": 189000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 130,
+      "name": "COMBO2 169K",
+      "cat": "Combo",
+      "price": 169000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 129,
+      "name": "COMBO1 159K",
+      "cat": "Combo",
+      "price": 159000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 127,
+      "name": "Dưa chuột",
+      "cat": "Đồ uống",
+      "price": 15000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 126,
+      "name": "Cam carot",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 125,
+      "name": "7up",
+      "cat": "Đồ uống",
+      "price": 15000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 124,
+      "name": "Nem nhân phomai lẻ",
+      "cat": "ĐỒ CHIÊN",
+      "price": 6000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 121,
+      "name": "Sữa chua đánh đá",
+      "cat": "Đồ uống",
+      "price": 35000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 120,
+      "name": "Combo Set Mini",
+      "cat": "Combo",
+      "price": 210000,
+      "desc": "",
+      "icon": "🎁",
+      "show": true
+    },
+    {
+      "id": 141,
+      "name": "CA CAO NÓNG",
+      "cat": "Đồ uống",
+      "price": 30000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 144,
+      "name": "Nước Quất",
+      "cat": "Đồ uống",
+      "price": 10000,
+      "desc": "",
+      "icon": "🥤",
+      "show": true
+    },
+    {
+      "id": 149,
+      "name": "PHÔ MAI ANCHOR",
+      "cat": "Khác",
+      "price": 27000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 44,
+      "name": "Thêm Trứng",
+      "cat": "Khác",
+      "price": 7000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 42,
+      "name": "Thêm Bánh Mỳ",
+      "cat": "Khác",
+      "price": 6000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 41,
+      "name": "Thêm viền xúc xích to",
+      "cat": "Thêm vị",
+      "price": 40000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 40,
+      "name": "Thêm viền xúc xích vừa",
+      "cat": "Thêm vị",
+      "price": 30000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 39,
+      "name": "Thêm viền phô mai to",
+      "cat": "Thêm vị",
+      "price": 40000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 38,
+      "name": "Thêm viền phô mai vừa",
+      "cat": "Thêm vị",
+      "price": 30000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 37,
+      "name": "Thêm viền khoai To",
+      "cat": "Thêm vị",
+      "price": 30000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 36,
+      "name": "Thêm viền khoai vừa",
+      "cat": "Thêm vị",
+      "price": 20000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 35,
+      "name": "Thêm viền khoai nhỏ",
+      "cat": "Thêm vị",
+      "price": 10000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 34,
+      "name": "Thêm phô mai to",
+      "cat": "Thêm vị",
+      "price": 30000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 33,
+      "name": "Thêm phô mai vừa",
+      "cat": "Thêm vị",
+      "price": 20000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 32,
+      "name": "Thêm phô mai nhỏ",
+      "cat": "Thêm vị",
+      "price": 10000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 31,
+      "name": "Thêm xúc xích to",
+      "cat": "Thêm vị",
+      "price": 30000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 30,
+      "name": "Thêm Xúc Xích Vừa",
+      "cat": "Thêm vị",
+      "price": 20000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 29,
+      "name": "Thêm Xúc Xích Nhỏ",
+      "cat": "Thêm vị",
+      "price": 10000,
+      "desc": "",
+      "icon": "➕",
+      "show": true
+    },
+    {
+      "id": 157,
+      "name": "THÊM SỔT BÒ",
+      "cat": "Khác",
+      "price": 15000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 155,
+      "name": "THÊM MỲ",
+      "cat": "Khác",
+      "price": 10000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 119,
+      "name": "MINI 45K",
+      "cat": "Pizza",
+      "price": 45000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 122,
+      "name": "Chay vừa",
+      "cat": "Pizza",
+      "price": 120000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 123,
+      "name": "Chicago Tôm",
+      "cat": "Pizza",
+      "price": 210000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 128,
+      "name": "Chay nhỏ",
+      "cat": "Pizza",
+      "price": 80000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 114,
+      "name": "Chay to",
+      "cat": "Pizza",
+      "price": 150000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 110,
+      "name": "ĐẾ TO",
+      "cat": "Pizza",
+      "price": 25000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 108,
+      "name": "ĐẾ VỪA",
+      "cat": "Pizza",
+      "price": 20000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 107,
+      "name": "ĐẾ NHỎ",
+      "cat": "Pizza",
+      "price": 15000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 18,
+      "name": "Hải Sản To",
+      "cat": "Pizza",
+      "price": 200000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 17,
+      "name": "Hải Sản Vừa",
+      "cat": "Pizza",
+      "price": 165000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 16,
+      "name": "Hải Sản Nhỏ",
+      "cat": "Pizza",
+      "price": 100000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 1,
+      "name": "Bò Nhỏ",
+      "cat": "Pizza",
+      "price": 95000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 2,
+      "name": "Bò Vừa",
+      "cat": "Pizza",
+      "price": 160000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 3,
+      "name": "Bò To",
+      "cat": "Pizza",
+      "price": 195000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 4,
+      "name": "Zăm nhỏ",
+      "cat": "Pizza",
+      "price": 90000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 5,
+      "name": "Zăm vừa",
+      "cat": "Pizza",
+      "price": 155000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 6,
+      "name": "Zăm to",
+      "cat": "Pizza",
+      "price": 185000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 7,
+      "name": "Kim Chi Nhỏ",
+      "cat": "Pizza",
+      "price": 90000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 8,
+      "name": "Kim Chi Vừa",
+      "cat": "Pizza",
+      "price": 155000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 9,
+      "name": "Kim Chi To",
+      "cat": "Pizza",
+      "price": 185000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 10,
+      "name": "Xúc Xích Nhỏ",
+      "cat": "Pizza",
+      "price": 95000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 11,
+      "name": "Xúc Xích Vừa",
+      "cat": "Pizza",
+      "price": 160000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 12,
+      "name": "Xúc Xích To",
+      "cat": "Pizza",
+      "price": 195000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 13,
+      "name": "Gà Nhỏ",
+      "cat": "Pizza",
+      "price": 90000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 14,
+      "name": "Gà Vừa",
+      "cat": "Pizza",
+      "price": 155000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 15,
+      "name": "Gà To",
+      "cat": "Pizza",
+      "price": 185000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 28,
+      "name": "Chicago Vừa",
+      "cat": "Pizza",
+      "price": 200000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 27,
+      "name": "Sầu To",
+      "cat": "Pizza",
+      "price": 200000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 26,
+      "name": "Sầu Vừa",
+      "cat": "Pizza",
+      "price": 165000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 25,
+      "name": "Sầu Nhỏ",
+      "cat": "Pizza",
+      "price": 100000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 24,
+      "name": "Sườn To",
+      "cat": "Pizza",
+      "price": 200000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 23,
+      "name": "Sườn Vừa",
+      "cat": "Pizza",
+      "price": 165000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 22,
+      "name": "Sườn Nhỏ",
+      "cat": "Pizza",
+      "price": 100000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 21,
+      "name": "Tôm To",
+      "cat": "Pizza",
+      "price": 195000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 20,
+      "name": "Tôm Vừa",
+      "cat": "Pizza",
+      "price": 160000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 19,
+      "name": "Tôm Nhỏ",
+      "cat": "Pizza",
+      "price": 95000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    },
+    {
+      "id": 132,
+      "name": "THÊM BÁNH MỲ",
+      "cat": "ĐỒ CHIÊN",
+      "price": 6000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 133,
+      "name": "Thêm Phô Mai Vừa",
+      "cat": "Đồ ăn",
+      "price": 20000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 134,
+      "name": "Thêm Phô Mai Nhỏ",
+      "cat": "Đồ ăn",
+      "price": 10000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 135,
+      "name": "Thêm Phô Mai To",
+      "cat": "Đồ ăn",
+      "price": 30000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 136,
+      "name": "Thêm Xúc Xích Nhỏ",
+      "cat": "Đồ ăn",
+      "price": 10000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 137,
+      "name": "Thêm Xúc Xích Vừa",
+      "cat": "Đồ ăn",
+      "price": 20000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 138,
+      "name": "Thêm Xúc XÍch To",
+      "cat": "Đồ ăn",
+      "price": 30000,
+      "desc": "",
+      "icon": "🍽",
+      "show": true
+    },
+    {
+      "id": 143,
+      "name": "COMBO ĐẾ SIZE S 90K",
+      "cat": "Pizza",
+      "price": 90000,
+      "desc": "",
+      "icon": "🍕",
+      "show": true
+    }
+  ],
+  "status": {
+    "1": {
+      "guests": 2,
+      "note": "",
+      "openTime": 1779301584794
+    },
+    "33": {
+      "guests": 2,
+      "note": "",
+      "openTime": 1779301193770
+    }
+  },
+  "orders": {
+    "1": [],
+    "33": []
+  },
+  "paid": [],
+  "printTemplates": {
+    "receipt": "<div><kv-print-div><kv-print-div><kv-print-div><kv-print-div><kv-print-div><kv-print-div>\n<p style=\"text-align: right;\"><kv-print-div></kv-print-div><kv-print-div></kv-print-div><var><span style=\"font-family:Tahoma,Geneva,sans-serif\"><span style=\"font-size:8px\"> </span></span></var><strong><span style=\"font-size:24px\"><kv-print-div></kv-print-div><kv-print-div>\n<style type=\"text/css\">table { page-break-inside: auto } tr { page-break-inside: avoid; page-break-after: auto }\n</style>\n</kv-print-div></span></strong></p>\n\n<div style=\"text-align:center\"><strong><span style=\"font-size:24px\"><kv-print-div>\n<table border=\"0\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:100%\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><img alt=\"\" src=\"https://cdn1-fnb-userdata.kiotviet.vn/0983246799/341f3596d5bb4ebb8e54a1909f98231a\" style=\"height:100px; width:100px\" /></td>\n\t\t\t<td>\n\t\t\t<p>Bầu Pizza Từ Sơn<br />\n\t\t\t<span style=\"font-size:12px\">B76 - Phủ Từ - Đông Ngàn - Từ Sơn&nbsp;<br />\n\t\t\tĐiện thoại: 039.88.22222</span></p>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</kv-print-div></span></strong><strong><span style=\"font-size:24px\"><kv-print-div>&nbsp;</kv-print-div></span></strong>&nbsp;</div>\n\n<div style=\"border-bottom:1px dashed black; text-align:center\">&nbsp;</div>\n\n<div style=\"text-align:center\"><span style=\"font-size:14px\"><span style=\"font-family:arial,helvetica,sans-serif\"><strong>HOÁ ĐƠN BÁN HÀNG</strong></span><br />\n<span style=\"font-family:arial,helvetica,sans-serif\"><strong>{Ma_Don_Hang} - Bàn:&nbsp;</strong></span>{Ten_Phong_Ban}<br />\n{Ngay_Thang_Nam}</span></div>\n\n<div><span style=\"font-size:14px\"><span style=\"font-family:arial,helvetica,sans-serif\"><strong>Khách hàng:</strong> {Khach_Hang}</span></span></div>\n\n<div><span style=\"font-size:14px\"><span style=\"font-family:arial,helvetica,sans-serif\">Địa chỉ: {Dia_Chi_Khach_Hang}</span></span></div>\n\n<div><span style=\"font-size:14px\"><span style=\"font-family:arial,helvetica,sans-serif\">Điện thoại: {So_Dien_Thoai}</span></span></div>\n\n<div>&nbsp;</div>\n\n<table style=\"width:100%\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td style=\"width:35%\"><span style=\"font-size:14px\"><strong><span style=\"font-family:arial,helvetica,sans-serif\">Đơn giá</span></strong></span></td>\n\t\t\t<td style=\"text-align:center; width:30%\"><span style=\"font-size:14px\"><strong><span style=\"font-family:arial,helvetica,sans-serif\">SL</span></strong></span></td>\n\t\t\t<td style=\"text-align:right\"><span style=\"font-size:14px\"><strong><span style=\"font-family:arial,helvetica,sans-serif\">Thành tiền</span></strong></span></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td colspan=\"3\">\n\t\t\t<p><span style=\"font-size:12px\"><span style=\"font-family:arial,helvetica,sans-serif\">{Ten_Hang_Hoa}</span><br />\n\t\t\t{Ghi_Chu_Hang_Hoa}</span></p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p><span style=\"font-size:12px\"><span style=\"font-family:arial,helvetica,sans-serif\">{Don_Gia_Chiet_Khau}</span></span></p>\n\t\t\t</td>\n\t\t\t<td style=\"text-align:center\">\n\t\t\t<p><span style=\"font-size:12px\"><span style=\"font-family:arial,helvetica,sans-serif\">{So_Luong}</span></span></p>\n\t\t\t</td>\n\t\t\t<td style=\"text-align:right\">\n\t\t\t<p><span style=\"font-size:12px\"><span style=\"font-family:arial,helvetica,sans-serif\">{Thanh_Tien}</span></span></p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td colspan=\"3\" style=\"border-bottom:1px dashed black; width:100%\">&nbsp;</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><span style=\"font-size:11px\"><span style=\"font-family:arial,helvetica,sans-serif\">{Ghi_Chu}</span></span></p>\n\n<table style=\"width:100%\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td style=\"text-align:right\"><span style=\"font-size:16px\"><span style=\"font-family:arial,helvetica,sans-serif\">Tổng tiền hàng:</span></span></td>\n\t\t\t<td style=\"text-align:right\"><span style=\"font-size:16px\"><span style=\"font-family:arial,helvetica,sans-serif\">{Tong_Tien_Hang}</span></span></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style=\"text-align:right\"><span style=\"font-size:16px\"><span style=\"font-family:arial,helvetica,sans-serif\">Chiết khấu:</span></span></td>\n\t\t\t<td style=\"text-align:right\"><span style=\"font-size:16px\"><span style=\"font-family:arial,helvetica,sans-serif\">{Chiet_Khau_Hoa_Don}</span></span></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style=\"text-align:right\"><span style=\"font-size:16px\"><span style=\"font-family:arial,helvetica,sans-serif\">Tổng cộng:</span></span></td>\n\t\t\t<td style=\"text-align:right\"><span style=\"font-size:16px\"><strong><span style=\"font-family:arial,helvetica,sans-serif\">{Tong_Cong}</span></strong></span></td>\n\t\t</tr>\n\t</tbody>\n</table>\n<span style=\"font-size:12px\">Bằng chữ: {Tong_Cong_Bang_Chu}</span></kv-print-div><br />\n&nbsp;\n<p style=\"text-align: center;\"><span style=\"font-size:11px\">Cám ơn và hẹn gặp lại !</span></p>\n\n<p>&nbsp;</p>\n</kv-print-div></kv-print-div> </kv-print-div> </kv-print-div></kv-print-div></div>\n",
+    "kitchen": "<div><kv-print-div><kv-print-div><kv-print-div>\n<style type=\"text/css\">div.default_template_kitchen {\n\tfont-family: Arial, Helvetica, sans-serif;\n\tcolor: #000;\n\tfont-size: 22pt;\n}\ntable{margin-bottom:20pt;}\n.styles-table{border-collapse:collapse;}\n.styles-table th,\n.styles-table td{padding:10pt; border:none; border-bottom:2px solid #000;}\n.sub{margin-left:10pt; font-size:90%;}\n.text-left{text-align:left}\n.text-right{text-align:right}\n.text-center{text-align:center}\nh2.title {\n\tfont-size: 25pt;\n\ttext-align:center;\n\ttext-transform: uppercase;\n}\nh2.title span{ color:#666}\n.note{font-style:italic; font-size:90%;}\n.copy-number {\n    position: absolute;\n    top: 14pt;\n    font-weight: bold;\n}\ntable {\n        page-break-inside: auto\n    }\n\n    tr {\n        page-break-inside: avoid;\n        page-break-after: auto\n    }\n</style>\n<div class=\"default_template_kitchen\">{Lien}\n<h2 class=\"title\">CHẾ BIẾN</h2>\n\n<table border=\"0\" cellpadding=\"5\" cellspacing=\"0\" style=\"width:100%\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><strong>Bàn:</strong> <span style=\"font-size:48px\"><strong>{Phong_Ban_Gom_Nhom}</strong></span></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td colspan=\"2\">&nbsp;</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class=\"note\">{Ma_Don_Hang} - {Ngay_Thong_Bao} <span style=\"font-size:28px\">{Gio_Thong_Bao}</span></td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<table border=\"0\" cellpadding=\"5\" cellspacing=\"0\" class=\"styles-table\" style=\"width:100%\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<th class=\"text-left\">Món</th>\n\t\t\t<th class=\"text-center\">ĐVT</th>\n\t\t\t<th class=\"text-center\">SL</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td class=\"text-left\"><span style=\"font-size:72px\">{Ten_Hang_Hoa_Thuoc_Tinh}</span><span style=\"font-size:48px\"> </span><span style=\"font-size:28px\">({Ma_Hang})</span>\n\t\t\t<div class=\"note\"><span style=\"font-size:72px\">{Ghi_Chu_Hang_Hoa}</span></div>\n\n\t\t\t<div class=\"sub\">\n\t\t\t<h1 style=\"font-size:72px\"><span style=\"font-size:72px\"><span style=\"font-family:Arial,Helvetica,sans-serif\"><span style=\"background-color:#ffffff\">{Mon_Them}</span></span></span></h1>\n\n\t\t\t<p>&nbsp;</p>\n\t\t\t</div>\n\t\t\t</td>\n\t\t\t<td class=\"text-center\"><span style=\"font-size:48px\">{Don_Vi_Tinh}</span></td>\n\t\t\t<td class=\"text-center\"><span style=\"font-size:48px\">{So_Luong}</span></td>\n\t\t</tr>\n\t</tbody>\n</table>\n</div>\n</kv-print-div> </kv-print-div> </kv-print-div></div>\n"
+  },
+  "kitchenPrinterMap": {},
+  "autoPrintKitchen": true
+}

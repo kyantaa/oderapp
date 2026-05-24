@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PizzaPOS – Hệ thống quản lý nhà hàng</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D93F2D;--red-dk:#B5321F;--red-lt:#FDF0EE;--red-mid:#F5C4BC;
+  --ink:#1A1A1A;--ink2:#4A4A4A;--ink3:#888;--ink4:#BBB;
+  --bg:#F7F5F2;--surface:#FFFFFF;--border:#E8E4DF;
+  --green:#2A7D4F;--green-lt:#E8F5EE;
+  --amber:#C47B00;--amber-lt:#FFF8E6;
+  --blue:#1A5CA8;--blue-lt:#EBF2FC;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.12);
+  --r:10px;--r-sm:6px;
+  --font:'DM Sans',sans-serif;
+  --sidebar:220px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px}
+
+/* ─── LAYOUT ─── */
+#root{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sidebar);background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:20px}
+
+/* ─── SIDEBAR ─── */
+.brand{padding:18px 16px 14px;border-bottom:1px solid var(--border)}
+.brand-name{font-family:'Playfair Display',serif;font-size:20px;color:var(--red);letter-spacing:-.3px}
+.brand-sub{font-size:11px;color:var(--ink3);margin-top:1px}
+nav{padding:8px 0;flex:1}
+.nav-grp{padding:10px 16px 4px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;
+  color:var(--ink2);font-size:13px;font-weight:500;border-left:2px solid transparent;
+  transition:all .15s;position:relative}
+.nav-item:hover{background:#F8F6F3;color:var(--ink)}
+.nav-item.active{background:var(--red-lt);color:var(--red);border-left-color:var(--red)}
+.nav-icon{font-size:17px;width:20px;text-align:center}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:600;
+  min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 4px}
+.nav-badge.show{display:flex}
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border)}
+.clock{font-size:12px;color:var(--ink3);font-weight:500}
+
+/* ─── TOPBAR ─── */
+.topbar-title{font-size:15px;font-weight:600;color:var(--ink)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--r-sm);
+  font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);
+  background:var(--surface);color:var(--ink2);transition:all .15s;font-family:var(--font)}
+.btn:hover{background:#F0EDE8;color:var(--ink)}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-red:hover{background:var(--red-dk)}
+.btn-green{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-green:hover{background:#216040}
+.btn-sm{padding:6px 11px;font-size:12px}
+.btn-icon{width:34px;height:34px;padding:0;justify-content:center;font-size:16px}
+
+/* ─── VIEWS ─── */
+.view{display:none}
+.view.active{display:block}
+
+.ci-note-input{width:100%;margin-top:4px;padding:4px 7px;font-size:11px;border:1px solid var(--border);border-radius:4px;font-family:var(--font);color:var(--ink2);background:var(--bg);resize:none;outline:none;}
+.ci-note-input:focus{border-color:var(--red);background:#fff;}
+
+/* ─── NUMPAD MODAL ─── */
+.numpad-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999;}
+.numpad-box{background:#fff;border-radius:16px 16px 0 0;padding:18px 16px 24px;width:100%;max-width:380px;box-shadow:0 -4px 24px rgba(0,0,0,.18);}
+.numpad-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.numpad-label{font-size:14px;font-weight:600;color:var(--ink);}
+.numpad-display{display:flex;align-items:center;gap:10px;}
+.numpad-minus,.numpad-plus{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-weight:600;transition:all .12s;}
+.numpad-minus:hover,.numpad-plus:hover{border-color:var(--red);color:var(--red);}
+.numpad-val{flex:1;text-align:right;font-size:22px;font-weight:700;color:var(--red);border-bottom:2px solid var(--red);padding:2px 4px;}
+.numpad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.npk{padding:16px 0;font-size:20px;font-weight:500;border-radius:10px;border:1px solid var(--border);background:#f8f8f8;cursor:pointer;text-align:center;transition:all .12s;}
+.npk:hover{background:#eee;}
+.npk:active{background:#ddd;transform:scale(.95);}
+.npk.del{color:var(--red);}
+.numpad-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.npbtn{padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;text-align:center;transition:all .12s;}
+.npbtn-ok{background:var(--green);color:#fff;}
+.npbtn-ok:hover{background:#1a5c38;}
+.npbtn-cancel{background:#e0e0e0;color:#555;}
+.npbtn-cancel:hover{background:#ccc;}
+
+/* ─── DISCOUNT / TAX ROW ─── */
+.discount-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;padding:6px 0;}
+.discount-label{font-size:12px;color:var(--ink3);min-width:60px;}
+.discount-input{width:70px;padding:5px 8px;font-size:12px;border:1px solid var(--border);border-radius:var(--r-sm);font-family:var(--font);color:var(--ink);text-align:right;outline:none;}
+.discount-input:focus{border-color:var(--red);}
+.discount-type-btn{padding:4px 10px;font-size:11px;font-weight:600;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;color:var(--ink3);transition:all .12s;}
+.discount-type-btn.active{background:var(--red-lt);border-color:var(--red);color:var(--red);}
+.sum-row.discount{color:var(--green);}
+.ci-note-toggle{font-size:11px;color:var(--ink3);cursor:pointer;display:inline-flex;align-items:center;gap:3px;margin-top:3px;padding:1px 0;}
+.ci-note-toggle:hover{color:var(--red);}
+.customer-section{padding:10px 14px;border-top:1px dashed var(--border);background:#FAFAF8;}
+.customer-section-title{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.cust-row{display:flex;gap:6px;margin-bottom:6px;}
+.cust-input{flex:1;padding:6px 9px;font-size:12px;border:1px solid var(--border);border-radius:var(--r-sm);font-family:var(--font);color:var(--ink);background:#fff;outline:none;}
+.cust-input:focus{border-color:var(--red);}
+.cust-input::placeholder{color:var(--ink4);}
+/* ─── existing below ─── */
+.import-banner{background:var(--amber-lt);border:1px solid #F0D080;border-radius:var(--r);
+  padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.import-banner .ib-icon{font-size:22px}
+.import-banner .ib-text{flex:1;font-size:13px;color:var(--amber)}
+.import-banner .ib-text strong{display:block;font-weight:600;margin-bottom:1px}
+
+/* ─── TABLE MAP ─── */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-size:14px;font-weight:600;color:var(--ink)}
+.legend{display:flex;gap:16px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink3)}
+.legend-dot{width:9px;height:9px;border-radius:50%}
+
+.zone-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink3);margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.zone-label:first-of-type{margin-top:0}
+
+.tables-zone{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-bottom:6px}
+.table-card{border-radius:var(--r);border:1.5px solid var(--border);padding:14px 10px;
+  text-align:center;cursor:pointer;transition:all .18s;background:var(--surface);position:relative}
+.table-card:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.table-card.empty{border-color:var(--border)}
+.table-card.occupied{background:var(--red-lt);border-color:var(--red-mid)}
+.table-card.reserved{background:var(--amber-lt);border-color:#F0D080}
+.tc-icon{font-size:22px;margin-bottom:6px}
+.tc-name{font-size:13px;font-weight:600;color:var(--ink)}
+.tc-cap{font-size:11px;color:var(--ink3);margin-top:2px}
+.tc-status{font-size:11px;font-weight:500;margin-top:4px}
+.table-card.empty .tc-status{color:var(--green)}
+.table-card.occupied .tc-status{color:var(--red)}
+.table-card.reserved .tc-status{color:var(--amber)}
+.tc-time{font-size:10px;color:var(--ink4);margin-top:2px}
+
+/* ─── ORDER VIEW ─── */
+.order-wrap{display:grid;grid-template-columns:1fr 310px;gap:16px;height:calc(100vh - 120px)}
+.menu-panel{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden}
+.menu-top{padding:12px;border-bottom:1px solid var(--border)}
+.table-selector{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.table-selector label{font-size:12px;font-weight:600;color:var(--ink3)}
+select.sel{padding:6px 10px;border:1px solid var(--border);border-radius:var(--r-sm);
+  font-size:13px;font-family:var(--font);background:var(--surface);color:var(--ink);cursor:pointer}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cat-btn{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;
+  border:1px solid var(--border);background:var(--bg);color:var(--ink2);transition:all .15s}
+.cat-btn:hover{border-color:var(--red);color:var(--red)}
+.cat-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+.menu-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;
+  padding:12px;overflow-y:auto;flex:1}
+.menu-item{border:1px solid var(--border);border-radius:var(--r);padding:11px 9px;
+  cursor:pointer;transition:all .18s;background:var(--surface);position:relative}
+.menu-item:hover{border-color:var(--red);box-shadow:var(--shadow)}
+.menu-item:active{transform:scale(.97)}
+.mi-icon{font-size:30px;margin-bottom:7px;display:block;line-height:1}
+.mi-name{font-size:12px;font-weight:500;color:var(--ink);margin-bottom:3px;line-height:1.3}
+.mi-price{font-size:12px;font-weight:600;color:var(--red)}
+
+/* ─── CART ─── */
+.cart-panel{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden}
+.cart-hd{padding:12px 14px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between}
+.cart-hd-title{font-size:13px;font-weight:600;color:var(--ink)}
+.cart-list{flex:1;overflow-y:auto;padding:8px}
+.cart-empty{text-align:center;padding:40px 16px;color:var(--ink4);font-size:13px}
+.cart-empty span{display:block;font-size:32px;margin-bottom:8px}
+.cart-item{display:flex;align-items:center;gap:8px;padding:8px 6px;
+  border-bottom:1px solid #F5F3F0}
+.ci-name{flex:1;font-size:12px;font-weight:500;color:var(--ink);line-height:1.3}
+.qty-ctrl{display:flex;align-items:center;gap:4px}
+.qbtn{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:15px;color:var(--ink2);
+  display:flex;align-items:center;justify-content:center;transition:all .12s;line-height:1}
+.qbtn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.qnum{font-size:13px;font-weight:600;min-width:20px;text-align:center;color:var(--ink)}
+.ci-price{font-size:12px;font-weight:600;color:var(--ink);min-width:58px;text-align:right}
+.cart-ft{padding:12px 14px;border-top:1px solid var(--border)}
+.sum-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-bottom:5px}
+.sum-row.total{font-size:14px;font-weight:600;color:var(--ink);margin-top:8px;
+  padding-top:8px;border-top:1px dashed var(--border)}
+
+/* ─── KITCHEN ─── */
+.kitchen-bar-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.kitchen-view{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kitchen-column{display:flex;flex-direction:column;gap:12px}
+.section-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-height:560px}
+.section-title{padding:14px 16px;font-size:14px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--border)}
+.kitchen-list{padding:14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:260px}
+.kitchen-empty{display:flex;align-items:center;justify-content:center;color:var(--ink4);font-size:13px;padding:40px;text-align:center}
+.kitchen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px}
+.kt-card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow)}
+.kt-hd{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kt-sub{font-size:12px;color:var(--ink3);margin-top:4px}
+.kt-body{padding:10px 14px}
+.kt-item{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;border-bottom:1px solid #F2F0ED}
+.kt-item:last-child{border-bottom:none}
+.kt-item input{width:18px;height:18px;cursor:pointer;accent-color:var(--green)}
+.kt-item.done{opacity:.5;text-decoration:line-through}
+.kt-item span{flex:1}
+.kt-price{font-size:12px;color:var(--ink3);white-space:nowrap}
+.kt-ft{padding:10px 14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.done-card{background:#F8FAFF;border:1px solid #D7E4FF;border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.done-card-header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.done-card-title{font-weight:700}
+.done-card-meta{font-size:12px;color:var(--ink3);margin-top:4px}
+.done-card-time{font-size:12px;color:var(--ink3)}
+.done-card-body{display:flex;flex-direction:column;gap:4px}
+.done-card-item{font-size:13px;color:var(--ink2)}
+.done-card-actions{display:flex;gap:8px;justify-content:flex-end}
+.kt-tbl{font-size:13px;font-weight:600;color:var(--ink)}
+.kt-mins{font-size:11px;color:var(--ink3)}
+.kt-mins.hot{color:var(--red);font-weight:600}
+.kt-body{padding:10px 14px}
+.kt-item{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px}
+.kt-item.done{opacity:.4;text-decoration:line-through}
+.kt-item input{width:14px;height:14px;cursor:pointer;accent-color:var(--green)}
+.kt-ft{padding:8px 14px;border-top:1px solid var(--border);display:flex;align-items:center;
+  justify-content:space-between}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600}
+.pill-new{background:#FEF3CD;color:#B07D00}
+.pill-cooking{background:#FDE8C8;color:#B05000}
+.pill-done{background:var(--green-lt);color:var(--green)}
+.kitchen-empty{text-align:center;padding:60px;color:var(--ink4)}
+.kitchen-empty span{font-size:48px;display:block;margin-bottom:10px}
+
+/* ─── CASHIER ─── */
+.cashier-wrap{display:grid;grid-template-columns:1fr 290px;gap:16px;height:calc(100vh - 120px)}
+.orders-panel{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column}
+.panel-hd{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;color:var(--ink)}
+.order-row{display:flex;align-items:center;gap:10px;padding:11px 16px;
+  border-bottom:1px solid #F5F3F0;cursor:pointer;transition:all .12s}
+.order-row:hover{background:#FAFAF8}
+.order-row.sel{background:var(--red-lt)}
+.or-tbl{font-size:13px;font-weight:600;color:var(--ink)}
+.or-info{font-size:11px;color:var(--ink3);margin-top:2px}
+.or-total{font-size:13px;font-weight:600;color:var(--red);margin-left:auto}
+.bill-panel{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden}
+.bill-hd{padding:14px;border-bottom:1px solid var(--border);text-align:center;background:#FAFAF8}
+.bill-restaurant{font-family:'Playfair Display',serif;font-size:16px;color:var(--red)}
+.bill-sub{font-size:11px;color:var(--ink3);margin-top:2px}
+.bill-body{flex:1;overflow-y:auto;padding:14px;font-size:12px}
+.bill-row{display:flex;padding:3px 0;color:var(--ink2)}
+.bill-row span:last-child{margin-left:auto;font-weight:500}
+.bill-divider{border:none;border-top:1px dashed var(--border);margin:8px 0}
+.bill-total{display:flex;font-size:14px;font-weight:700;color:var(--ink);padding:4px 0}
+.bill-total span:last-child{margin-left:auto;color:var(--red)}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.pay-opt{border:1.5px solid var(--border);border-radius:var(--r-sm);padding:9px 6px;
+  text-align:center;cursor:pointer;font-size:12px;font-weight:500;color:var(--ink3);transition:all .15s}
+.pay-opt:hover,.pay-opt.sel{background:var(--red-lt);border-color:var(--red-mid);color:var(--red)}
+.pay-opt .po-icon{font-size:18px;display:block;margin-bottom:3px}
+.printer-row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}
+.printer-label{font-weight:600;color:var(--ink3)}
+.printer-list{display:flex;flex-wrap:wrap;gap:8px}
+.printer-btn{border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-size:12px;background:transparent;cursor:pointer;transition:all .18s}
+.printer-btn:hover{border-color:var(--red);color:var(--red)}
+.printer-btn.sel{background:var(--red-lt);border-color:var(--red);color:var(--red)}
+.order-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.orders-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.order-card-hd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink3)}
+.order-card-body{padding-top:8px;border-top:1px solid var(--border);display:grid;gap:8px}
+.order-item{display:flex;justify-content:space-between;font-size:13px;color:var(--ink)}
+.order-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap}
+.order-total{font-weight:700;color:var(--red)}
+.bill-ft{padding:12px 14px;border-top:1px solid var(--border)}
+.bill-empty{text-align:center;padding:40px;color:var(--ink4);font-size:13px}
+.bill-empty span{font-size:36px;display:block;margin-bottom:8px}
+.printer-row{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:13px}
+.printer-label{font-weight:600;color:var(--ink3)}
+.printer-list{display:flex;flex-wrap:wrap;gap:8px}
+.printer-btn{border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-size:12px;background:transparent;cursor:pointer;transition:all .18s}
+.printer-btn:hover{border-color:var(--red);color:var(--red)}
+.printer-btn.sel{background:var(--red-lt);border-color:var(--red);color:var(--red)}
+.kitchen-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:14px}
+.orders-mgmt{display:flex;flex-direction:column;gap:14px}
+.orders-mgmt-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:10px}
+.orders-mgmt-title{font-size:16px;font-weight:700;color:var(--ink)}
+.orders-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.order-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.order-card-hd{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink3)}
+.order-card-body{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
+.order-item{display:flex;justify-content:space-between;font-size:13px;color:var(--ink)}
+.order-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap}
+.order-total{font-weight:700;color:var(--red)}
+
+/* ─── REPORTS ─── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.stat-card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:14px}
+.stat-lbl{font-size:11px;font-weight:500;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.stat-val{font-size:22px;font-weight:700;color:var(--ink)}
+.stat-note{font-size:11px;color:var(--ink3);margin-top:4px}
+.chart-card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:16px;margin-bottom:14px}
+.chart-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:14px}
+.bar-wrap{display:flex;align-items:flex-end;gap:6px;height:100px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar-fill{width:100%;border-radius:3px 3px 0 0;background:var(--red);opacity:.75;min-height:4px}
+.bar-lbl{font-size:10px;color:var(--ink3)}
+.top-card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:16px}
+.top-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #F5F3F0;font-size:12px}
+.top-rank{width:22px;height:22px;border-radius:50%;background:var(--bg);display:flex;align-items:center;
+  justify-content:center;font-size:11px;font-weight:700;color:var(--ink3);flex-shrink:0}
+.top-name{flex:1;color:var(--ink)}
+.top-qty{color:var(--ink3)}
+.top-rev{font-weight:600;color:var(--ink);min-width:75px;text-align:right}
+
+/* ─── MENU MGMT ─── */
+.mgmt-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.mgmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.mg-item{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:12px;transition:all .15s}
+.mg-item:hover{box-shadow:var(--shadow)}
+.mg-icon{font-size:34px;text-align:center;padding:10px;background:var(--bg);
+  border-radius:var(--r-sm);margin-bottom:9px}
+.mg-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.mg-cat{font-size:11px;color:var(--ink3);margin-bottom:4px}
+.mg-price{font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px}
+.mg-actions{display:flex;gap:6px}
+.mg-hide{font-size:11px;color:var(--ink3);margin-top:4px;text-align:center}
+
+/* ─── MODAL ─── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;
+  justify-content:center;z-index:9999;backdrop-filter:blur(2px)}
+.modal{background:var(--surface);border-radius:var(--r);padding:22px;width:380px;max-width:95vw;
+  box-shadow:var(--shadow-lg)}
+.modal h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:16px}
+.form-row{margin-bottom:12px}
+.form-label{font-size:12px;font-weight:500;color:var(--ink3);margin-bottom:4px;display:block}
+.form-input{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:var(--r-sm);
+  font-size:13px;font-family:var(--font);background:var(--surface);color:var(--ink);transition:border .15s}
+.form-input:focus{outline:none;border-color:var(--red)}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;
+  padding:10px 18px;border-radius:var(--r-sm);font-size:13px;font-weight:500;
+  z-index:99999;opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none;
+  box-shadow:var(--shadow-lg);max-width:300px}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ─── IMPORT AREA ─── */
+.drop-area{border:2px dashed var(--border);border-radius:var(--r);padding:32px;
+  text-align:center;cursor:pointer;transition:all .18s;background:var(--surface)}
+.drop-area:hover,.drop-area.drag{border-color:var(--red);background:var(--red-lt)}
+.drop-icon{font-size:40px;margin-bottom:8px}
+.drop-text{font-size:14px;font-weight:500;color:var(--ink2)}
+.drop-sub{font-size:12px;color:var(--ink3);margin-top:4px}
+#file-input{display:none}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+</head>
+<body>
+<div id="root">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="brand">
+    <div class="brand-name">🍕 PizzaPOS</div>
+    <div class="brand-sub">Hệ thống quản lý nhà hàng</div>
+  </div>
+  <nav>
+    <div class="nav-grp">Vận hành</div>
+    <div class="nav-item active" onclick="nav('tables')"><span class="nav-icon">🪑</span>Sơ đồ bàn</div>
+    <div class="nav-item" onclick="nav('order')"><span class="nav-icon">📋</span>Order món<span class="nav-badge" id="badge-order">0</span></div>
+    <div class="nav-item" onclick="nav('kitchen')"><span class="nav-icon">👨‍🍳</span>Màn hình bếp<span class="nav-badge" id="badge-kitchen">0</span></div>
+    <div class="nav-item" onclick="nav('orders-mgmt')"><span class="nav-icon">🗂</span>Quản lý đơn</div>
+    <div class="nav-item" onclick="nav('cashier')"><span class="nav-icon">💰</span>Thu ngân</div>
+    <div class="nav-item" onclick="nav('templates')"><span class="nav-icon">🖨</span>Mẫu in</div>
+    <div class="nav-item" onclick="nav('kitchen-printers')"><span class="nav-icon">🔥</span>Máy in bar/bếp</div>
+    <div class="nav-grp" style="margin-top:8px">Quản lý</div>
+    <div class="nav-item" onclick="nav('reports')"><span class="nav-icon">📊</span>Báo cáo</div>
+    <div class="nav-item" onclick="nav('menu-mgmt')"><span class="nav-icon">🍕</span>Menu</div>
+    <div class="nav-item" onclick="nav('import')"><span class="nav-icon">📂</span>Import Excel</div>
+  </nav>
+  <div class="sidebar-footer"><div class="clock" id="clock">--:--</div></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">Sơ đồ bàn</div>
+    <div class="topbar-right" id="topbar-actions"></div>
+  </div>
+  <div class="content" id="content">
+    <!-- views injected here -->
+  </div>
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="modal-open-table" style="display:none">
+  <div class="modal">
+    <h3 id="mot-title">Mở bàn</h3>
+    <div class="form-row"><label class="form-label">Số khách</label>
+      <input class="form-input" type="number" id="mot-guests" min="1" max="30" value="2"></div>
+    <div class="form-row"><label class="form-label">Ghi chú (tuỳ chọn)</label>
+      <input class="form-input" id="mot-note" placeholder="VD: sinh nhật, có trẻ em..."></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-open-table')">Hủy</button>
+      <button class="btn btn-red" onclick="confirmOpenTable()">Mở bàn & Order</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-item" style="display:none">
+  <div class="modal">
+    <h3 id="mi-modal-title">Thêm món</h3>
+    <div class="form-row"><label class="form-label">Tên món *</label>
+      <input class="form-input" id="mi-name" placeholder="VD: Pizza Hải Sản"></div>
+    <div class="form-row"><label class="form-label">Danh mục *</label>
+      <select class="form-input" id="mi-cat"></select></div>
+    <div class="form-row"><label class="form-label">Giá bán (VNĐ) *</label>
+      <input class="form-input" type="number" id="mi-price" placeholder="149000"></div>
+    <div class="form-row"><label class="form-label">Mô tả</label>
+      <input class="form-input" id="mi-desc" placeholder="Nguyên liệu..."></div>
+    <div class="form-row"><label class="form-label">Icon (emoji)</label>
+      <input class="form-input" id="mi-icon" placeholder="🍕"></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-item')">Hủy</button>
+      <button class="btn btn-red" onclick="saveItem()">Lưu món</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-template" style="display:none">
+  <div class="modal" style="width:520px;max-width:95vw;">
+    <h3 id="template-title">Mẫu in</h3>
+    <div class="form-row"><label class="form-label">Mẫu HTML</label>
+      <textarea class="form-input" id="template-editor" rows="12" style="font-family:Consolas,monospace;white-space:pre-wrap;"></textarea></div>
+    <div class="form-row" style="font-size:12px;color:var(--ink3);line-height:1.5;">
+      Xem danh sách token in trong trang Mẫu in để sử dụng cho mẫu HTML.
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-template')">Hủy</button>
+      <button class="btn btn-red" onclick="saveTemplate()">Lưu mẫu</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ──────────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────────
+const API = '/api';
+
+let tables   = [];
+let menu     = [];
+let status   = {};
+let orders   = {};
+let paidList = [];
+let cart     = [];
+let currentTable = null;
+let currentCat   = 'Tất cả';
+let currentView  = 'tables';
+const PRINTERS = ['Máy in bếp 1','Máy in bếp 2','Máy in thu ngân'];
+let selectedKitchenPrinter = PRINTERS[0];
+let selectedOrderPrinter   = PRINTERS[0];
+let selectedCashierPrinter = PRINTERS[2];
+// kitchenPrinterMap: { [category]: printerName|null }
+// null = không in, string = in vào máy đó
+let kitchenPrinterMap = {};
+let autoPrintKitchen  = true; // tự động in khi gửi bếp
+let selectedCashierTable = null;
+let selectedPayMethod    = 'cash';
+let editItemId = null;
+let pendingTableId = null;
+let customerInfo = { name:'', phone:'', address:'', note:'' };
+let discType = 'pct'; // 'pct' or 'vnd'
+let printTemplates = {
+  receipt: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;width:100%;">
+    <div style="text-align:center;margin-bottom:12px;">
+      <div style="font-size:17px;font-weight:700;">HÓA ĐƠN BÁN HÀNG</div>
+      <div style="font-size:12px;color:#555;">{{orderId}} · Bàn: {{tableName}} · {{guests}} khách</div>
+      <div style="font-size:12px;color:#555;">{{time}}</div>
+    </div>
+    <div style="border-top:1px dashed #999;margin:8px 0;"></div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead>
+        <tr style="border-bottom:1px solid #ccc;">
+          <th style="text-align:left;padding:3px 2px;font-weight:600;">Tên hàng</th>
+          <th style="text-align:right;padding:3px 2px;font-weight:600;white-space:nowrap;">Đơn giá</th>
+          <th style="text-align:right;padding:3px 2px;font-weight:600;">SL</th>
+          <th style="text-align:right;padding:3px 2px;font-weight:600;white-space:nowrap;">Thành tiền</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{items}}
+      </tbody>
+    </table>
+    <div style="border-top:1px dashed #999;margin:8px 0;"></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;"><span>Tổng tiền hàng</span><span>{{subtotal}}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Chiết khấu</span><span>0</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-top:4px;"><span>Tổng cộng</span><span>{{total}}</span></div>
+    <div style="border-top:1px dashed #999;margin:8px 0;"></div>
+    <div style="text-align:center;font-size:12px;color:#555;margin-top:8px;">Cảm ơn và hẹn gặp lại !</div>
+  </div>`,
+  kitchen: `<div style="font-family:Arial,Helvetica,sans-serif;line-height:1.4;">
+    <div style="text-align:center;margin-bottom:16px;"><h2 style="margin:0;font-size:20px;">PHIẾU BẾP</h2></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;">
+      <div><strong>Bàn:</strong> {{tableName}}</div>
+      <div><strong>Máy in:</strong> {{printer}}</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;">
+      <div><strong>Giờ:</strong> {{time}}</div>
+    </div>
+    <div style="border-top:1px dashed #ccc;margin:10px 0;"></div>
+    <div>{{items}}</div>
+  </div>`
+};
+
+const TEMPLATE_TOKEN_HELP = `
+Danh sách token in hóa đơn:
+{Ma_Hang}: Mã hàng hóa
+{Ma_Hang_TP_Combo}: Mã hàng thành phần của Combo
+{Ten_Hang_Hoa}: Hiển thị tên hàng
+{Ten_Mon_Them}: Hiển thị tên đầy đủ của món thêm
+{Ten_Hang_Hoa_TP_Combo}: Hiển thị tên hàng thành phần của Combo
+{Ten_Hang_Hoa_Thuoc_Tinh}: Hiển thị tên hàng bao gồm thuộc tính
+{Ghi_Chu_Hang_Hoa}: Ghi chú hàng hóa, bao gồm cả thông tin món thêm
+{Mon_Them}: Danh sách món thêm, mỗi món thêm là 1 dòng
+{So_Luong}: Hiển thị số lượng hàng hóa
+{So_Luong_TP_Combo}: Số lượng mỗi hàng thành phần
+{Don_Vi_Tinh}: Đơn vị tính
+{Don_Gia}: Hiển thị giá bán hàng hóa
+{Don_Gia_Sau_Chiet_Khau}: Hiển thị đơn giá bán đã trừ chiết khấu
+{Chiet_Khau}: Là chiết khấu quy đổi của từng sản phẩm (VNĐ)
+{Mon_them_hang_TP_Combo}: Danh sách món thêm (topping) của món thành phần trong combo, mỗi topping là 1 dòng.
+{Ghi_chu_hang_TP_Combo}: Ghi chú của món thành phần trong Combo
+{Khach_Hang}: Hiển thị tên khách hàng
+{Ten_Phong_Ban}: Tên phòng/bàn
+{Ten_Phong_Ban_Gop}: Tên phòng/bàn, nếu gộp bàn thì in ra danh sách các bàn gộp
+{Nhom_Phong_Ban}: Tên khu vực
+{Phong_Ban_Gom_Nhom}: Tên phòng bàn và nhóm
+{So_Khach}: Số lượng khách
+{Ghi_Chu}: Hiển thị ghi chú trong hóa đơn
+{Kenh_Ban_Hang}: Kênh bán hàng
+{Ma_Van_Don}: Mã vận đơn
+{Ma_Don_Hang}: Mã đơn hàng
+{Tong_Cong}: Hiển thị tổng cộng thành tiền của hóa đơn
+{Tong_Tien_Hang}: Hiển thị tổng tiền hàng bán
+{Ngay_Thang_Nam}: Ngày tháng năm lập hóa đơn
+{Ngay_Thong_Bao}: Ngày báo bếp, hiển thị theo theo format dd/mm/yyyy
+{Gio_Thong_Bao}: Giờ báo bếp, hiển thị theo format hh:mm (24h)
+{Nguoi_Thong_Bao}: Tên nhân viên thông báo
+{Ly_Do_Huy_Mon}: Lý do hủy món đã báo bếp
+{Lien}: Số thứ tự liên in ra
+{Logo_Cua_Hang}: Logo cửa hàng
+{Ten_Cua_Hang}: Tên cửa hàng
+{Dia_Chi_Cua_Hang}: Địa chỉ cửa hàng
+{Phuong_Xa_Cua_Hang}: Phường xã cửa hàng
+{Khu_Vuc_Cua_Hang}: Khu vực cửa hàng, in theo thứ tự Tỉnh/TP
+{Khu_Vuc_Cua_Hang_TP}: Khu vực cửa hàng, in theo thứ tự Tỉnh/TP
+{So_Dien_Thoai_Cua_Hang}: Số điện thoại cửa hàng
+{Chi_Nhanh_Ban_Hang}: Hiển thị chi nhánh hàng được bán
+{Dia_Chi_Chi_Nhanh}: Địa chỉ chi nhánh
+{Phuong_Xa_Chi_Nhanh}: Phường xã chi nhánh
+{Khu_Vuc_Chi_Nhanh}: Khu vực chi nhánh, in theo thứ tự Tỉnh/TP
+{Khu_Vuc_Chi_Nhanh_TP}: Khu vực chi nhánh, in theo thứ tự Tỉnh/TP
+{Dien_Thoai_Chi_Nhanh}: Điện thoại chi nhánh
+{Ghi_Chu_Khach_Hang}: Ghi chú khách hàng
+{Ma_So_Thue}: Mã số thuế
+{Ma_Vach_Khach_Hang}: Hiển thị mã vạch theo mã khách hàng
+{Ma_Khach_Hang}: Hiển thị mã khách hàng
+{Ma_Khach_Hang_An}: Mã khách hàng hiển thị 4 ký tự cuối, tất cả các ký tự đầu là ****
+{So_Dien_Thoai}: Hiển thị số điện thoại khách hàng
+{So_Dien_Thoai_An}: Số điện thoại khách hàng hiển thị 4 ký tự cuối, tất cả các ký tự đầu là ****
+{Dia_Chi_Khach_Hang}: Hiển thị địa chỉ khách hàng
+{Nhom_Khach_Hang}: Hiển thị tên nhóm khách hàng
+{Khu_Vuc_Khach_Hang}: Hiển thị khu vực khách hàng, in theo thứ tự Tỉnh/TP
+{Khu_Vuc_Khach_Hang_TP}: Hiển thị khu vực khách hàng, in theo thứ tự Tỉnh/TP
+{Phuong_Xa_Khach_Hang}: Phường xã khách hàng
+{Ngay_Sinh_Khach_Hang}: Ngày sinh khách hàng
+{Email_Khach_Hang}: Email khách hàng
+{Du_No_Hien_Tai}: Hiển thị dư nợ hiện tại khách hàng
+{Du_No_Hien_Tai_Bang_Chu}: Hiển thị dư nợ hiện tại khách hàng bằng chữ
+{Du_No_Truoc}: Hiển thị dư nợ trước của khách hàng
+{Du_No_Sau_Tao_Hoa_Don}: Hiển thị dư nợ khách hàng sau đặt hàng
+{Du_No_Sau_Tao_Hoa_Don_Bang_Chu}: Hiển thị dư nợ khách hàng sau đặt hàng bằng chữ
+{Du_No_Hoa_Don}: Tổng của dư nợ trước khi tạo hóa đơn và tiền Khách cần trả của hóa đơn
+{Du_No_Hoa_Don_Bang_Chu}: Hiển thị Tổng của dư nợ trước khi tạo hóa đơn và tiền Khách cần trả của hóa đơn bằng chữ
+{Du_No_Truoc_Tao_Hoa_Don}: Hiển thị dư nợ khách hàng trước đặt hàng
+{Ten_Nguoi_Mua_Hang}: Tên người mua hàng trong trường hợp khách hàng là Công ty
+{Ho_Chieu}: Hộ chiếu khách hàng
+{Ma_QHNSNN}: Mã quan hệ đối tác ngân sách nhà nước với khách hàng là Công ty
+{Loai_Thuc_Don}: Hiển thị loại thực đơn của hàng hóa
+{Gop_So_Luong}: Hiển thị tổng số lượng của hàng hóa, không quan tâm ghi chú của hàng trong đơn
+{STT}: Hiển thị số thứ tự
+{Ten_Hang_Hoa_Thuoc_Tinh_TP_Combo}: Hiển thị tên hàng thành của của Combo bao gồm thuộc tính
+{Ten_Hang_Hoa_Don_Gian}: Hiển thị tên hàng không bao gồm thuộc tính, đơn vị
+{Ten_Hang_Hoa_Don_Gian_TP_Combo}: Hiển thị tên hàng thành phần của Combo không bao gồm thuộc tính, đơn vị
+{Ghi_Chu_Hang_Hoa_Tinh_Gio}: Ghi chú hàng hóa và thời gian sử dụng cho hàng tính giờ (giờ:phút)
+{Ghi_Chu_Hang_Hoa_Rieng}: Ghi chú hàng hóa, không gồm món thêm và thông tin hàng tính giờ
+{Mo_Ta_Hang_Hoa}: Mô tả hàng hóa
+{Vi_Tri_Hang_Hoa}: Hiển thị vị trí của hàng hóa
+{Anh_San_Pham}: Hình ảnh
+{So_Luong_Mon_Them}: Hiển thị số lượng món thêm
+{Tong_So_Luong_Mon_Them}: Hiển thị tổng số lượng món thêm trên số lượng món chính được gọi
+{So_Luong_Chi_Tiet}: Hiển thị giờ phút sử dụng của hàng tính giờ
+{Don_Vi_Tinh_TP_Combo}: Đơn vị tính mỗi hàng thành phần của Combo
+{Nhom_Hang}: Hiển thị nhóm hàng
+{KM}: Đánh dấu sản phẩm được khuyến mại
+{Don_Gia_Mon_Chinh}: Hiển thị đơn giá món chính, không bao gồm món thêm
+{Don_Gia_Mon_Them}: Hiển thị đơn giá món thêm
+{Don_Gia_Chiet_Khau}: Hiển thị giá được chiết khấu
+{Don_Gia_Chiet_Khau_Mon_Chinh}: Hiển thị giá được chiết khấu của món chính, không bao gồm món thêm
+{Don_Gia_Chiet_Khau_Mon_Them}: Hiển thị giá được chiết khấu của món thêm
+{Don_Gia_Sau_Chiet_Khau_Mon_Chinh}: Hiển thị giá bán đã trừ chiết khấu của món chính, không bao gồm món thêm
+{Don_Gia_Sau_Chiet_Khau_Mon_Them}: Hiển thị giá bán đã trừ chiết khấu của món thêm
+{Bang_Gia_Chung_Don_Gia_Ban}: Hiển thị so sánh giữa giá ở bảng giá chung (kèm dấu gạch xóa) và giá bán hiện tại
+{Bang_Gia_Chung}: Giá sản phẩm trong bảng giá chung
+{Chiet_Khau_VND_Phan_Tram}: Hiển thị chiết khấu từng sản phẩm theo (%) hoặc (VND)
+{Chiet_Khau_Phan_Tram}: Là chiết khấu quy đổi từng sản phẩm (%)
+{Chiet_Khau_Nhan_SL}: Chiết khấu nhân số lượng
+{Thanh_Tien_Truoc_GGSP}: Hiển thị thành tiền chưa trừ giảm giá sản phẩm
+{Thanh_Tien}: Hiển thị thành tiền (Đơn giá x Số lượng)
+{Thanh_Tien_Mon_Chinh}: Hiển thị thành tiền món chính, không bao gồm món thêm.
+{Thanh_Tien_Mon_Them}: Hiển thị thành tiền món thêm
+{Gia_Ban_Truoc_Thue}: Hiển thị giá bán trước thuế của hàng hóa
+{Thanh_Tien_Truoc_Thue}: Hiển thị thành tiền trước thuế của hàng hóa
+{Ghi_Chu_Mon_Huy}: Ghi chú món hủy
+{Gio_Den}: Thời gian khách đến
+{Gio_Den_Gio_Phut}: Thời gian khách đến, hiển thị giờ và phút
+{So_Luong_Khach}: Số lượng khách
+{Gio_Phut}: Thời gian lập hóa đơn, hiển thị giờ và phút
+{Ten_Bang_Gia}: Hiển thị tên bảng giá được áp dụng
+{Phuong_Thuc_Thanh_Toan}: Phương thức thanh toán
+{Ten_Phuong_Thuc_TToan}: Tên các phương thức thanh toán
+{Tien_Theo_Phuong_Thuc_TToan}: Tiền khách đưa tương ứng với từng phương thức thanh toán
+{Tien_Khach_Dua}: Hiển thị tổng tiền khách đã thanh toán
+{Tien_Khach_Dua_Bang_Chu}: Hiển thị tổng tiền khách đã thanh toán bằng chữ
+{Tien_Thua_Tra_Khach}: Hiển thị tiền thừa trả khách
+{Tong_Tien_Hang_Gia_Chung}: Tổng tiền hàng tính trên giá ở bảng giá chung
+{Chiet_Khau_Hoa_Don}: Hiển thị giảm giá hóa đơn (VNĐ)
+{Chiet_Khau_Hoa_Don_Phan_Tram}: Hiển thị giảm giá hóa đơn (%)
+{Tong_Tien_Hang_Tru_CKHD}: Hiển thị tổng tiền hàng bán đã trừ chiết khấu hóa đơn
+{Ten_Loai_Thu_Khac}: Tên loại thu khác
+{Muc_Thu_Khac}: Mức thu khác
+{Muc_Thu_Khac_Gach_Cheo}: Mức thu khác
+{Tong_Cong_Bang_Chu}: Hiển thị tổng cộng thành tiền của hóa đơn bằng chữ
+{Tong_Thanh_Toan}: Hiển thị tổng tiền khách đã thanh toán
+{Tong_Thanh_Toan_Bang_Chu}: Hiển thị tổng tiền khách đã thanh toán bằng chữ
+{Tong_Can_Thanh_Toan_Tru_Tam_Ung}: Hiển thị số tiền cần thanh toán đã trừ tạm ứng
+{Tong_Can_Thanh_Toan}: Hiển thị số tiền còn lại cần thanh toán
+{Tong_Can_Thanh_Toan_Bang_Chu}: Hiển thị số tiền còn lại cần thanh toán bằng chữ
+{Tong_So_Luong_Mat_Hang}: Hiển thị tổng số lượng mặt hàng
+{Ten_Chuong_Trinh_Khuyen_Mai}: Hiển thị tên chương trình khuyến mại
+{Chuong_Trinh_Khuyen_Mai}: Hiển thị tên, nội dung chương trình khuyến mại
+{Ma_QR_Thanh_Toan}: Mã QR dùng để quét và thanh toán qua app Ngân hàng
+{Ma_QR_Vi_Dien_Tu}: Mã QR dùng để quét và thanh toán qua Ví điện tử
+{Chiet_Khau_Doi_Tac_FoodApp}: Là tiền chiết khấu quán phải chi trả cho các ứng dụng giao đồ ăn (GrabFood, ShopeeFood…)
+{Thue_Khau_Tru}: Thuế khấu trừ cho đơn Food Apps
+{Dieu_Chinh_Lam_Tron}: Điều chỉnh làm tròn
+{Tong_Tien_Hang_Truoc_Thue}: Hiển thị tổng tiền hàng trước thuế
+{Tong_Thue_Giam_Gia}: Tổng tiền thuế của phần giảm giá hóa đơn trong đơn hàng
+{Tong_Thue_Thu_Khac}: Tổng tiền thuế của các khoản thu khác trong đơn hàng
+{Thue_Hang_Hoa}: Phần trăm thuế áp dụng cho hàng hóa
+{Tien_Thue_Hang_Hoa}: Số tiền thuế của từng dòng hàng trên hóa đơn
+{Lien_So}: Số thứ tự liên in ra
+{Thoi_Gian_In}: Hiển thị thời gian in hóa đơn, hiển thị ngày và giờ
+{Ma_Vach}: Hiển thị mã vạch
+{Thu_Ngan}: Nhân viên thu ngân
+{Chenh_Lech_Gia_Ban_Gia_Chung}: Chênh lệch giữa Bảng giá bán hiện tại và Bảng giá chung tính ra %
+{Lech_Tien_Gia_Ban_Gia_Chung}: Chênh lệch giữa Bảng giá bán hiện tại và Bảng giá chung tính ra VNĐ
+{Tong_Lech_Tien_Gia_Ban_Gia_Chung}: Tổng chênh lệch giữa Bảng giá bán hiện tại và Bảng giá chung tính ra VNĐ
+{Tong_So_Luong}: Hiển thị tổng số lượng
+{Tong_Tien_Hang_Truoc_GGSP}: Tổng tiền hàng của hóa đơn chưa trừ tổng giảm giá sản phẩm
+{Tong_Giam_Gia_San_Pham}: Tổng giảm giá sản phẩm của hóa đơn
+{Tien_Dat_Coc}: Hiển thị số tiền đặt cọc của đơn hàng
+`;
+
+function renderTokenHelp(){
+  return `<div style="font-size:12px;color:#444;line-height:1.5;margin-top:14px;"><pre style="white-space:pre-wrap;margin:0;">${TEMPLATE_TOKEN_HELP}</pre></div>`;
+}
+
+let templateEditorKind = 'receipt';
+
+// Debounce persist để không gọi API quá nhiều
+let _persistTimer = null;
+function persist(){
+  clearTimeout(_persistTimer);
+  _persistTimer = setTimeout(()=>{
+    fetch(`${API}/state`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({tables,menu,status,orders,paid:paidList,printTemplates,kitchenPrinterMap,autoPrintKitchen})
+    }).catch(()=>{}); // silent fail
+  }, 300);
+}
+
+// Load toàn bộ state từ server khi khởi động
+async function loadState(){
+  try {
+    const r = await fetch(`${API}/state`);
+    if(!r.ok) throw new Error('Server lỗi');
+    const d = await r.json();
+    tables   = d.tables  || tables;
+    menu     = d.menu    || menu;
+    status   = d.status  || {};
+    orders   = d.orders  || {};
+    paidList = d.paid    || [];
+    printTemplates = d.printTemplates || printTemplates;
+    if(d.kitchenPrinterMap !== undefined) kitchenPrinterMap = d.kitchenPrinterMap;
+    if(d.autoPrintKitchen  !== undefined) autoPrintKitchen  = d.autoPrintKitchen;
+    showServerBanner(true);
+  } catch(e) {
+    console.warn('Không kết nối được server, dùng dữ liệu mặc định:', e.message);
+    showServerBanner(false);
+  }
+}
+
+function showServerBanner(ok){
+  const b = document.getElementById('server-banner');
+  if(!b) return;
+  if(ok){ b.style.display='none'; return; }
+  b.style.display='flex';
+}
+
+function renderPrinterOptions(kind, selected){
+  return `<div class="printer-row"><div class="printer-label">Máy in:</div><div class="printer-list">${PRINTERS.map(p=>`<button type="button" class="printer-btn ${p===selected?'sel':''}" onclick="setPrinter('${kind}','${p}')">${p}</button>`).join('')}</div></div>`;
+}
+
+function setPrinter(kind, printer){
+  if(kind==='kitchen') selectedKitchenPrinter = printer;
+  else if(kind==='order') selectedOrderPrinter = printer;
+  else if(kind==='cashier') selectedCashierPrinter = printer;
+  renderCurrentView();
+}
+
+function showTemplateEditor(kind){
+  templateEditorKind = kind;
+  const title = kind === 'receipt' ? 'Sửa mẫu in hóa đơn' : 'Sửa mẫu in bếp';
+  document.getElementById('template-title').textContent = title;
+  document.getElementById('template-editor').value = printTemplates[kind] || '';
+  document.getElementById('modal-template').style.display = 'flex';
+}
+
+function saveTemplate(){
+  printTemplates[templateEditorKind] = document.getElementById('template-editor').value;
+  persist();
+  closeModal('modal-template');
+  toast(`✅ Đã lưu mẫu in ${templateEditorKind==='receipt' ? 'hóa đơn' : 'bếp'}`);
+}
+
+function renderTemplate(kind, data){
+  let tpl = printTemplates[kind] || '';
+
+  // Strip KiotViet custom tags
+  tpl = tpl.replace(/<\/?kv-print-div[^>]*>/gi, '');
+
+  const itemsHtml = data.items.map(i => `<tr>
+    <td style="padding:4px 2px;vertical-align:top;">${i.name}${i.note?`<br><span style="font-size:11px;color:#888;">(${i.note})</span>`:''}</td>
+    <td style="padding:4px 2px;text-align:right;white-space:nowrap;vertical-align:top;">${i.price||i.total}</td>
+    <td style="padding:4px 2px;text-align:right;vertical-align:top;">${i.qty}</td>
+    <td style="padding:4px 2px;text-align:right;white-space:nowrap;vertical-align:top;font-weight:500;">${i.total}</td>
+  </tr>`).join('');
+
+  // First item (for fallback)
+  const firstItem = data.items[0] || {qty:'', name:'', total:'', note:'', price:''};
+
+  // ── STEP 1 (BEFORE token replacement): expand KiotViet per-item rows ──
+  // Find the block (one or more <tr>s) containing per-item tokens and repeat it for ALL items.
+  if (data.items && data.items.length > 0) {
+    const expandRowTpl = (rowTpl) =>
+      data.items.map((item, idx) =>
+        rowTpl
+          .replace(/\{Ten_Hang_Hoa(?:_[A-Za-z_]*)?\}/g, item.name + (item.note ? `<br><span style="font-size:11px;color:#888;">(${item.note})</span>` : ''))
+          .replace(/\{So_Luong(?:_[A-Za-z_]*)?\}/g, String(item.qty))
+          .replace(/\{Don_Vi_Tinh(?:_[A-Za-z_]*)?\}/g, 'phần')
+          .replace(/\{Don_Gia(?:_[A-Za-z_]*)?\}/g, item.price || item.total)
+          .replace(/\{Thanh_Tien(?:_[A-Za-z_]*)?\}/g, item.total)
+          .replace(/\{STT\}/g, String(idx + 1))
+          .replace(/\{Ma_Hang(?:_[A-Za-z_]*)?\}/g, '')
+          .replace(/\{Ghi_Chu_Hang_Hoa(?:_[A-Za-z_]*)?\}/g, item.note || '')
+          .replace(/\{Mon_Them(?:_[A-Za-z_]*)?\}/g, '')
+          .replace(/\{[A-Za-z_]+\}/g, '')
+      ).join('');
+
+    // Case A: KiotViet template may use MULTIPLE consecutive <tr>s per item
+    // (e.g. one <tr> for name, next <tr> for SL/price). Find the full block.
+    // Strategy: find first <tr> with item token, then greedily include next <tr>s
+    // that contain item tokens too, forming one "item block" to repeat.
+    const trItemToken = /\{(?:Ten_Hang_Hoa|So_Luong|Don_Vi_Tinh|Thanh_Tien|Don_Gia|STT|Ghi_Chu_Hang_Hoa)[^}]*\}/;
+    const allTrRegex = /<tr[^>]*>[\s\S]*?<\/tr>/gi;
+    const trMatches = [...tpl.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)];
+    const itemTrIndices = trMatches.map((m,i) => trItemToken.test(m[0]) ? i : -1).filter(i=>i>=0);
+    if (itemTrIndices.length > 0) {
+      // Find contiguous block of item-token <tr>s
+      const first = itemTrIndices[0];
+      let last = first;
+      for (let i = first + 1; i < trMatches.length; i++) {
+        if (trItemToken.test(trMatches[i][0])) last = i;
+        else break; // stop at first non-item <tr>
+      }
+      const blockStart = trMatches[first].index;
+      const lastMatch = trMatches[last];
+      const blockEnd = lastMatch.index + lastMatch[0].length;
+      const itemBlock = tpl.slice(blockStart, blockEnd);
+      tpl = tpl.slice(0, blockStart) + expandRowTpl(itemBlock) + tpl.slice(blockEnd);
+    } else {
+      // Case B: <div>/<p>/<li> containing item tokens
+      const divItemRegex = /(<(?:div|p|li)[^>]*>(?:(?!<\/(?:div|p|li)>)[\s\S])*\{(?:Ten_Hang_Hoa|So_Luong)[^}]*\}(?:(?!<\/(?:div|p|li)>)[\s\S])*<\/(?:div|p|li)>)/i;
+      const divMatch = tpl.match(divItemRegex);
+      if (divMatch) {
+        tpl = tpl.replace(divMatch[1], expandRowTpl(divMatch[1]));
+      }
+    }
+  }
+
+  // Unified replacements covering both {{token}} (PizzaPOS) and {Token} (KiotViet) formats
+  const map = {
+    // PizzaPOS tokens
+    tableName:   data.tableName || '',
+    guests:      data.guests || '',
+    payMethod:   data.payMethod || '',
+    time:        data.time || '',
+    printer:     data.printer || '',
+    subtotal:    data.subtotal || '',
+    vat:         data.vat || '',
+    total:       data.total || '',
+    items:       itemsHtml,
+    // KiotViet tokens → mapped to PizzaPOS data
+    Ten_Phong_Ban:        data.tableName || '',
+    Phong_Ban_Gom_Nhom:   data.tableName || '',
+    Ten_Phong_Ban_Gop:    data.tableName || '',
+    Nhom_Phong_Ban:       data.tableZone || '',
+    Ma_Don_Hang:          data.orderId   || '#' + Date.now().toString().slice(-6),
+    Ngay_Thang_Nam:       new Date().toLocaleDateString('vi-VN'),
+    Ngay_Thong_Bao:       new Date().toLocaleDateString('vi-VN'),
+    Gio_Thong_Bao:        data.time || new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),
+    Gio_Phut:             data.time || new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),
+    So_Khach:             data.guests || '',
+    So_Luong_Khach:       data.guests || '',
+    Khach_Hang:           data.guestName || '',
+    Dia_Chi_Khach_Hang:   data.guestAddr || '',
+    So_Dien_Thoai:        data.guestPhone || '',
+    Phuong_Thuc_Thanh_Toan: data.payMethod || '',
+    Tong_Tien_Hang:       data.subtotal || '',
+    Chiet_Khau_Hoa_Don:   '0đ',
+    Tong_Cong:            data.total || '',
+    Tong_Thanh_Toan:      data.total || '',
+    Tong_Cong_Bang_Chu:   data.totalText || '',
+    Ghi_Chu:              data.note || '',
+    Nguoi_Thong_Bao:      '',
+    Lien:                 '',
+    // Per-item KiotViet tokens fallback (firstItem) — only used if Step 1 didn't expand rows
+    Ten_Hang_Hoa:              firstItem.name,
+    Ten_Hang_Hoa_Thuoc_Tinh:   firstItem.name,
+    Ten_Hang_Hoa_Don_Gian:     firstItem.name,
+    Ghi_Chu_Hang_Hoa:          firstItem.note || '',
+    Don_Gia:                   firstItem.price || firstItem.total || '',
+    Don_Gia_Chiet_Khau:        firstItem.price || firstItem.total || '',
+    Don_Gia_Sau_Chiet_Khau:    firstItem.price || firstItem.total || '',
+    Don_Vi_Tinh:               'phần',
+    So_Luong:                  firstItem.qty != null ? String(firstItem.qty) : '',
+    Thanh_Tien:                firstItem.total || '',
+    Ma_Hang:                   '',
+    Mon_Them:                  '',
+    STT:                       '1',
+  };
+
+  // Apply {{token}} replacements (PizzaPOS style)
+  Object.entries(map).forEach(([key, value]) => {
+    tpl = tpl.split(`{{${key}}}`).join(value);
+  });
+
+  // Apply {Token} replacements (KiotViet style) — only single-brace tokens
+  Object.entries(map).forEach(([key, value]) => {
+    tpl = tpl.split(`{${key}}`).join(value);
+  });
+
+  // Remove any leftover {Token} placeholders that were not mapped
+  tpl = tpl.replace(/\{[A-Za-z_]+\}/g, '');
+
+  return tpl;
+}
+
+function renderCurrentView(){ nav(currentView); }
+
+// ──────────────────────────────────────────────
+// KITCHEN PRINTERS VIEW (Máy in bar/bếp)
+// ──────────────────────────────────────────────
+function renderKitchenPrinters(){
+  const el = document.getElementById('content');
+  const cats = [...new Set(menu.filter(m=>m.show).map(m=>m.cat))];
+
+  el.innerHTML = `
+    <div style="max-width:820px;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--ink)">⚙️ Thiết lập tự động in bar/bếp</div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:3px;">Khi nhân viên nhấn "Gửi bếp", hệ thống sẽ tự động in phiếu cho từng khu vực chế biến.</div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:500;">
+            <input type="checkbox" id="auto-print-toggle" ${autoPrintKitchen?'checked':''} onchange="setAutoPrint(this.checked)" style="width:16px;height:16px;accent-color:var(--green);">
+            Tự động in khi gửi bếp
+          </label>
+        </div>
+        <div style="background:var(--amber-lt);border:1px solid #F0D080;border-radius:var(--r-sm);padding:10px 14px;font-size:12px;color:var(--amber);display:flex;align-items:flex-start;gap:8px;">
+          <span style="font-size:16px;">💡</span>
+          <div>Chọn <strong>Không in</strong> để bỏ qua danh mục đó. Khi có đơn hàng mới, phiếu sẽ được in tách riêng theo máy in của từng danh mục — giúp bếp và bar nhận đúng phần việc của mình.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 16px;font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;">
+          <div>Danh mục</div>
+          <div>Máy in</div>
+          <div style="text-align:right;">Thao tác</div>
+        </div>
+        ${cats.length === 0 ? `<div style="padding:32px;text-align:center;color:var(--ink3);font-size:13px;">Chưa có danh mục nào trong menu</div>` :
+          cats.map((cat, i) => {
+            const assigned = kitchenPrinterMap[cat] || null;
+            return `
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:12px 16px;border-bottom:${i<cats.length-1?'1px solid var(--border)':'none'};">
+              <div style="font-size:13px;font-weight:500;color:var(--ink);">${cat}</div>
+              <div>
+                <select class="form-input" style="padding:6px 10px;font-size:12px;width:auto;min-width:150px;" onchange="setKitchenPrinter('${cat}',this.value)">
+                  <option value="" ${!assigned?'selected':''}>— Không in —</option>
+                  ${PRINTERS.map(p=>`<option value="${p}" ${assigned===p?'selected':''}>${p}</option>`).join('')}
+                </select>
+              </div>
+              <div style="text-align:right;">
+                <button class="btn btn-sm" onclick="testPrintCategory('${cat}')" style="font-size:11px;">
+                  🖨 In thử
+                </button>
+              </div>
+            </div>`;
+          }).join('')}
+      </div>
+
+      <div style="margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Máy in đã khai báo</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          ${PRINTERS.map(p=>`
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 14px;font-size:12px;display:flex;align-items:center;gap:8px;">
+              <span>🖨</span><span>${p}</span>
+              <button class="btn btn-sm" style="padding:3px 8px;font-size:11px;" onclick="testPrintPrinter('${p}')">Thử</button>
+            </div>
+          `).join('')}
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:var(--ink3);">💡 Lưu ý: Hệ thống dùng lệnh in của trình duyệt (Ctrl+P). Để in tự động, máy tính cần kết nối máy in và đặt máy in mặc định đúng. Với nhiều khu vực bếp/bar, dùng nhiều máy tính mỗi máy đặt máy in mặc định khác nhau.</div>
+      </div>
+    </div>`;
+}
+
+function setAutoPrint(val){
+  autoPrintKitchen = val;
+  persist();
+  toast(val ? '✅ Bật tự động in khi gửi bếp' : '🔕 Tắt tự động in');
+}
+
+function setKitchenPrinter(cat, printer){
+  if(!printer) delete kitchenPrinterMap[cat];
+  else kitchenPrinterMap[cat] = printer;
+  persist();
+  toast(`✅ Đã lưu máy in cho "${cat}"`);
+}
+
+function testPrintCategory(cat){
+  const items = menu.filter(m=>m.cat===cat && m.show).slice(0,2);
+  const sampleItems = items.length
+    ? items.map(m=>({qty:1,name:m.name,total:fmt(m.price)}))
+    : [{qty:1,name:'Món mẫu A',total:'50.000đ'},{qty:2,name:'Món mẫu B',total:'100.000đ'}];
+  const body = renderTemplate('kitchen', {
+    tableName: 'Bàn 01 (Thử)',
+    printer: kitchenPrinterMap[cat] || '(chưa chọn)',
+    time: new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),
+    items: sampleItems
+  });
+  const heading = `<div style="text-align:center;background:#FFF3CD;padding:6px;border-radius:4px;margin-bottom:10px;font-size:12px;color:#856404;">⚠️ ĐÂY LÀ PHIẾU THỬ - Danh mục: ${cat} - Máy in: ${kitchenPrinterMap[cat]||'chưa chọn'}</div>`;
+  openPrintWindow('In thử – ' + cat, heading + body);
+}
+
+function testPrintPrinter(printer){
+  const body = `<div style="text-align:center;font-size:16px;padding:20px;">
+    <div style="font-size:32px;margin-bottom:10px;">🖨</div>
+    <div style="font-weight:700;margin-bottom:6px;">PHIẾU THỬ MÁY IN</div>
+    <div style="font-size:14px;color:#555;">${printer}</div>
+    <div style="margin-top:10px;font-size:12px;color:#888;">${new Date().toLocaleString('vi-VN')}</div>
+    <div style="margin-top:14px;border-top:1px dashed #ccc;padding-top:10px;font-size:12px;">Nếu bạn thấy phiếu này → máy in đang hoạt động ✅</div>
+  </div>`;
+  openPrintWindow('Thử máy in', body);
+}
+
+// Tự động in phiếu bếp theo danh mục khi gửi bếp
+function autoPrintTicket(ticket){
+  if(!autoPrintKitchen) return;
+  const tbl = tables.find(x=>x.id===ticket.tableId) || {name:'?'};
+  const timeStr = new Date(ticket.time).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+
+  // Nhóm items theo danh mục
+  const byPrinter = {};
+  ticket.items.forEach(item => {
+    const menuItem = menu.find(m=>m.id===item.id);
+    const cat = menuItem ? menuItem.cat : null;
+    const printer = cat ? kitchenPrinterMap[cat] : null;
+    if(!printer) return; // không có máy in → bỏ qua
+    if(!byPrinter[printer]) byPrinter[printer] = [];
+    byPrinter[printer].push(item);
+  });
+
+  // In phiếu riêng cho từng máy in (delay nhỏ giữa các lần in)
+  const printers = Object.keys(byPrinter);
+  if(printers.length === 0){
+    // Không có danh mục nào được gán máy in → in toàn bộ như cũ
+    printKitchenTicket(ticket.id);
+    return;
+  }
+  printers.forEach((printer, idx) => {
+    setTimeout(() => {
+      const items = byPrinter[printer];
+      const body = renderTemplate('kitchen', {
+        tableName: tbl.name,
+        printer,
+        time: timeStr,
+        items: items.map(i=>({qty:i.qty,name:i.name,note:i.note||'',total:fmt(i.price*i.qty),price:fmt(i.price)}))
+      });
+      openPrintWindow('Phiếu bếp', body);
+    }, idx * 800); // 0.8s giữa các lần in để không tranh nhau
+  });
+}
+
+function openPrintWindow(title, bodyHtml){
+  let iframe = document.getElementById('print-frame');
+  if(!iframe){
+    iframe = document.createElement('iframe');
+    iframe.id = 'print-frame';
+    iframe.style.position = 'fixed';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    iframe.style.visibility = 'hidden';
+    iframe.style.pointerEvents = 'none';
+    document.body.appendChild(iframe);
+  }
+
+  const doc = iframe.contentDocument || iframe.contentWindow.document;
+  doc.open();
+  doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Arial,sans-serif;padding:18px;color:#111}h1,h2,h3{margin:.3em 0} .header{margin-bottom:20px} .line{display:flex;justify-content:space-between;margin:.35em 0} .divider{border-top:1px solid #ddd;margin:14px 0} .footer{margin-top:18px;font-weight:700} .printer-note{font-size:13px;color:#555;margin-bottom:10px}</style></head><body>${bodyHtml}</body></html>`);
+  doc.close();
+
+  const win = iframe.contentWindow;
+  const doPrint = () => {
+    try {
+      win.focus();
+      win.print();
+    } catch (err) {
+      toast('⚠️ Lỗi khi in: '+(err.message||err));
+    }
+  };
+
+  if (doc.readyState === 'complete') {
+    setTimeout(doPrint, 50);
+  } else {
+    iframe.onload = () => setTimeout(doPrint, 50);
+    setTimeout(doPrint, 200);
+  }
+}
+
+function printKitchenTicket(tid){
+  const ticket = allTickets().find(t=>t.id===tid);
+  if(!ticket) return;
+  const tbl = tables.find(x=>x.id===ticket.tableId) || {name:'?'};
+  const total = ticket.items.reduce((s,i)=>s+i.price*i.qty,0);
+  const body = renderTemplate('kitchen', {
+    tableName: tbl.name,
+    printer: selectedKitchenPrinter,
+    time: new Date(ticket.time).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),
+    items: ticket.items.map(i=>({qty:i.qty,name:i.name,note:i.note||'',total:fmt(i.price*i.qty),price:fmt(i.price)}))
+  });
+  openPrintWindow('Phiếu bếp', body);
+}
+
+function printOrderTicket(tid){
+  const ticket = allTickets().find(t=>t.id===tid);
+  if(!ticket) return;
+  const tbl = tables.find(x=>x.id===ticket.tableId) || {name:'?'};
+  const total = ticket.items.reduce((s,i)=>s+i.price*i.qty,0);
+  const statusLabel = ticket.status==='new' ? 'Mới' : ticket.status==='cooking' ? 'Đang nấu' : 'Hoàn thành';
+  const body = renderTemplate('kitchen', {
+    tableName: tbl.name,
+    printer: selectedOrderPrinter,
+    time: new Date(ticket.time).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),
+    items: ticket.items.map(i=>({qty:i.qty,name:i.name,note:i.note||'',total:fmt(i.price*i.qty),price:fmt(i.price)}))
+  });
+  openPrintWindow('Đơn hàng', body);
+}
+
+function printReceipt(){
+  if(!selectedCashierTable){toast('⚠️ Chọn bàn trước!');return;}
+  const tbl = tables.find(t=>t.id===selectedCashierTable);
+  const st = status[selectedCashierTable];
+  if(!tbl || !st) return;
+
+  // Collect all items, preserving per-item notes
+  const allItemsMap = {};
+  (orders[selectedCashierTable]||[]).forEach(tk=>tk.items.forEach(it=>{
+    const key = it.id + '|' + (it.note||'');
+    if(allItemsMap[key]) allItemsMap[key].qty += it.qty;
+    else allItemsMap[key] = {...it};
+  }));
+  const items = Object.values(allItemsMap);
+
+  // Get customer info from first ticket that has it
+  const firstCust = (orders[selectedCashierTable]||[]).map(tk=>tk.customer).find(c=>c&&(c.name||c.phone||c.address||c.note)) || {};
+
+  const sub = items.reduce((s,i)=>s+i.price*i.qty,0);
+  const body = renderTemplate('receipt', {
+    tableName:   tbl.name,
+    tableZone:   tbl.zone || '',
+    guests:      st.guests,
+    payMethod:   selectedPayMethod==='cash'?'Tiền mặt':selectedPayMethod==='card'?'Thẻ':selectedPayMethod==='qr'?'QR Pay':'Ghi nợ',
+    time:        new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),
+    subtotal:    fmt(sub),
+    vat:         '',
+    total:       fmt(sub),
+    orderId:     '#' + Date.now().toString().slice(-6),
+    guestName:   firstCust.name  || '',
+    guestPhone:  firstCust.phone || '',
+    guestAddr:   firstCust.address || '',
+    note:        firstCust.note  || '',
+    items: items.map(i=>({qty:i.qty, name:i.name, note:i.note||'', total:fmt(i.price*i.qty), price:fmt(i.price)}))
+  });
+  openPrintWindow('Hóa đơn', body);
+}
+
+// Ghi đè console.warn để hiện lỗi kết nối server nếu cần
+window.addEventListener('unhandledrejection', ()=>{});
+
+// ──────────────────────────────────────────────
+// UTILS
+// ──────────────────────────────────────────────
+const fmt = n => Number(n).toLocaleString('vi-VN')+'đ';
+const elapsed = ts => { const m=Math.floor((Date.now()-ts)/60000); return m<1?'Vừa mở':m+'ph'; };
+const allTickets = () => Object.values(orders).flat();
+const pendingTickets = () => allTickets().filter(t=>t.status!=='done');
+
+function toast(msg, dur=2800){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), dur);
+}
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+
+function updateBadges(){
+  const ob=cart.reduce((s,c)=>s+c.qty,0);
+  const kb=pendingTickets().length;
+  const bO=document.getElementById('badge-order');
+  const bK=document.getElementById('badge-kitchen');
+  bO.textContent=ob; bO.classList.toggle('show',ob>0);
+  bK.textContent=kb; bK.classList.toggle('show',kb>0);
+}
+
+// Clock
+setInterval(()=>{
+  const now=new Date();
+  document.getElementById('clock').textContent=
+    now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+},1000);
+
+// ──────────────────────────────────────────────
+// NAVIGATION
+// ──────────────────────────────────────────────
+const VIEW_TITLES = {
+  tables:'Sơ đồ bàn', order:'Order món', kitchen:'Màn hình bếp',
+  'orders-mgmt':'Quản lý đơn', cashier:'Thu ngân', templates:'Mẫu in',
+  'kitchen-printers':'Máy in bar/bếp',
+  reports:'Báo cáo doanh thu', 'menu-mgmt':'Quản lý menu', import:'Import Excel'
+};
+
+function nav(v){
+  currentView = v;
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const navEls = document.querySelectorAll('.nav-item');
+  const navMap = ['tables','order','kitchen','orders-mgmt','cashier','templates','kitchen-printers','reports','menu-mgmt','import'];
+  const idx = navMap.indexOf(v);
+  if(navEls[idx]) navEls[idx].classList.add('active');
+  document.getElementById('page-title').textContent = VIEW_TITLES[v]||v;
+  renderTopbarActions(v);
+  const el = document.getElementById('content');
+  el.innerHTML = '';
+  ({tables:renderTables, order:renderOrder, kitchen:renderKitchen, 'orders-mgmt':renderOrdersMgmt,
+    cashier:renderCashier, templates:renderTemplates, reports:renderReports,
+    'kitchen-printers':renderKitchenPrinters,
+    'menu-mgmt':renderMenuMgmt, import:renderImport}[v] || (()=>{}))();
+}
+
+function renderTopbarActions(v){
+  const el = document.getElementById('topbar-actions');
+  if(v==='tables') el.innerHTML=`<button class="btn btn-sm btn-red" onclick="nav('order')">+ Tạo order</button>`;
+  else if(v==='order') el.innerHTML=`<button class="btn btn-sm" onclick="nav('tables')">← Sơ đồ bàn</button>`;
+  else if(v==='orders-mgmt') el.innerHTML=`<button class="btn btn-sm" onclick="nav('tables')">← Sơ đồ bàn</button>`;
+  else if(v==='templates') el.innerHTML=`<button class="btn btn-sm btn-red" onclick="selectTemplateKind('receipt')">Mẫu hóa đơn</button> <button class="btn btn-sm btn-red" onclick="selectTemplateKind('kitchen')">Mẫu bếp</button>`;
+  else if(v==='menu-mgmt') el.innerHTML=`<button class="btn btn-sm btn-red" onclick="showAddItem()">+ Thêm món</button>`;
+  else if(v==='import') el.innerHTML=`<a href="pizza_pos_template.xlsx" download class="btn btn-sm"><span>📥</span> Tải file mẫu</a>`;
+  else el.innerHTML='';
+}
+
+// ──────────────────────────────────────────────
+// TABLES VIEW
+// ──────────────────────────────────────────────
+function renderTables(){
+  const zones = [...new Set(tables.map(t=>t.zone))];
+  const el = document.getElementById('content');
+  const occupiedCount = Object.keys(status).length;
+  el.innerHTML = `
+    <div class="section-header">
+      <div class="section-title">Tổng: ${tables.length} bàn · ${occupiedCount} đang phục vụ · ${tables.length-occupiedCount} trống</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#E8E4DF;border:1px solid #BBB"></div>Trống</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#D93F2D"></div>Đang dùng</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#C47B00"></div>Đặt trước</div>
+      </div>
+    </div>
+    ${zones.map(zone=>`
+      <div class="zone-label">${zoneIcon(zone)} ${zone}</div>
+      <div class="tables-zone">
+        ${tables.filter(t=>t.zone===zone).map(t=>tableCard(t)).join('')}
+      </div>
+    `).join('')}`;
+}
+
+function zoneIcon(z){
+  return {Trong:' 🏠','Ngoài':'🌿','VIP':'⭐','Bar':'🍸'}[z.substring(0,5)] || '🪑';
+}
+
+function tableCard(t){
+  const st = status[t.id];
+  const cls = st ? 'occupied' : 'empty';
+  const statusText = st ? `${st.guests} khách` : 'Trống';
+  const timeText = st ? `<div class="tc-time">${elapsed(st.openTime)}</div>` : '';
+  const icons = {Vuông:'🪑',Tròn:'🪑','Chữ nhật':'🪑',Dài:'🪑','Ghế đơn':'💺'};
+  return `<div class="table-card ${cls}" onclick="clickTable(${t.id})">
+    <div class="tc-icon">${icons[t.type]||'🪑'}</div>
+    <div class="tc-name">${t.name}</div>
+    <div class="tc-cap">Tối đa ${t.cap} người</div>
+    <div class="tc-status">${statusText}</div>
+    ${timeText}
+  </div>`;
+}
+
+function clickTable(id){
+  const t = tables.find(x=>x.id===id);
+  if(status[id]){
+    // already open → go to order
+    currentTable = id; cart = []; nav('order');
+  } else {
+    pendingTableId = id;
+    document.getElementById('mot-title').textContent = 'Mở '+t.name;
+    document.getElementById('mot-guests').value = 2;
+    document.getElementById('mot-note').value = t.note||'';
+    document.getElementById('modal-open-table').style.display='flex';
+  }
+}
+
+function confirmOpenTable(){
+  const guests = parseInt(document.getElementById('mot-guests').value)||2;
+  const note   = document.getElementById('mot-note').value;
+  status[pendingTableId] = {guests, note, openTime:Date.now()};
+  if(!orders[pendingTableId]) orders[pendingTableId]=[];
+  persist();
+  closeModal('modal-open-table');
+  currentTable = pendingTableId; cart = [];
+  nav('order');
+}
+
+// ──────────────────────────────────────────────
+// ORDER VIEW
+// ──────────────────────────────────────────────
+function renderOrder(){
+  const el = document.getElementById('content');
+  const openTables = tables.filter(t=>status[t.id]);
+  if(!openTables.length){
+    el.innerHTML=`<div style="text-align:center;padding:60px;color:var(--ink3)">
+      <span style="font-size:48px;display:block;margin-bottom:12px">🪑</span>
+      <div style="font-size:15px;font-weight:500;margin-bottom:8px">Chưa có bàn nào được mở</div>
+      <div style="font-size:13px;margin-bottom:16px">Vào Sơ đồ bàn để mở bàn trước</div>
+      <button class="btn btn-red" onclick="nav('tables')">Đến Sơ đồ bàn</button></div>`;
+    return;
+  }
+  if(!currentTable || !status[currentTable]) currentTable = openTables[0].id;
+
+  el.innerHTML = `
+    <div class="order-wrap">
+      <div class="menu-panel">
+        <div class="menu-top">
+          <div class="table-selector">
+            <label>Bàn đang order:</label>
+            <select class="sel" id="tbl-sel" onchange="setCurrentTable(parseInt(this.value))">
+              ${openTables.map(t=>`<option value="${t.id}" ${t.id===currentTable?'selected':''}>${t.name} · ${status[t.id].guests} khách</option>`).join('')}
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <input class="form-input" id="menu-search" type="text" placeholder="🔍 Tìm món..." autocomplete="off"
+              style="flex:1;padding:7px 11px;font-size:13px;border:1px solid var(--border);border-radius:var(--r-sm);font-family:var(--font);"
+              oninput="renderMenuGrid()">
+          </div>
+          <div class="cats" id="cats-wrap"></div>
+        </div>
+        <div class="menu-items" id="menu-grid"></div>
+      </div>
+      <div class="cart-panel">
+        <div class="cart-hd">
+          <div class="cart-hd-title">Gọi món</div>
+          <button class="btn btn-sm" style="color:var(--red)" onclick="clearCart()">Xóa tất cả</button>
+        </div>
+        <div class="cart-list" id="cart-list"></div>
+        <div class="customer-section">
+          <div class="customer-section-title">👤 Thông tin khách hàng</div>
+          <div class="cust-row">
+            <input class="cust-input" id="cust-name" type="text" placeholder="Tên khách hàng" value="${customerInfo.name}" oninput="customerInfo.name=this.value">
+            <input class="cust-input" id="cust-phone" type="text" placeholder="Số điện thoại" value="${customerInfo.phone}" oninput="customerInfo.phone=this.value" style="max-width:130px;">
+          </div>
+          <div class="cust-row">
+            <input class="cust-input" id="cust-address" type="text" placeholder="Địa chỉ (tuỳ chọn)" value="${customerInfo.address}" oninput="customerInfo.address=this.value">
+          </div>
+          <div class="cust-row">
+            <input class="cust-input" id="cust-note" type="text" placeholder="📝 Ghi chú đơn hàng..." value="${customerInfo.note}" oninput="customerInfo.note=this.value">
+          </div>
+        </div>
+        <div class="cart-ft">
+          <div class="sum-row"><span>Tạm tính</span><span id="s-sub">0đ</span></div>
+          <div class="discount-row">
+            <span class="discount-label">Giảm giá</span>
+            <input class="discount-input" id="disc-val" type="number" min="0" value="0" oninput="renderCart()">
+            <button class="discount-type-btn active" id="disc-pct-btn" onclick="setDiscType('pct')">%</button>
+            <button class="discount-type-btn" id="disc-vnd-btn" onclick="setDiscType('vnd')">đ</button>
+            <span id="s-disc" style="margin-left:auto;font-size:12px;font-weight:600;color:var(--green);">0đ</span>
+          </div>
+          <div class="sum-row total"><span>Tổng cộng</span><span id="s-total">0đ</span></div>
+          <button class="btn btn-red" style="width:100%;margin-top:10px;justify-content:center" onclick="sendKitchen()">
+            🍳 Gửi bếp
+          </button>
+        </div>
+      </div>
+    </div>`;
+  renderCats(); renderMenuGrid(); renderCart();
+}
+
+function setCurrentTable(id){ currentTable=id; cart=[]; renderOrder(); }
+
+function renderCats(){
+  const cats = ['Tất cả', ...new Set(menu.filter(m=>m.show).map(m=>m.cat))];
+  document.getElementById('cats-wrap').innerHTML =
+    cats.map(c=>`<div class="cat-btn ${c===currentCat?'active':''}" onclick="setCat('${c}')">${c}</div>`).join('');
+}
+function setCat(c){ currentCat=c; renderCats(); renderMenuGrid(); }
+
+function renderMenuGrid(){
+  const searchEl = document.getElementById('menu-search');
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+  let filtered = (currentCat==='Tất cả' ? menu : menu.filter(m=>m.cat===currentCat)).filter(m=>m.show);
+  if(q) filtered = filtered.filter(m => m.name.toLowerCase().includes(q) || (m.desc||'').toLowerCase().includes(q));
+  document.getElementById('menu-grid').innerHTML = filtered.length
+    ? filtered.map(m=>`<div class="menu-item" onclick="addCart(${m.id})">
+        <span class="mi-icon">${m.icon||'🍽'}</span>
+        <div class="mi-name">${m.name}</div>
+        <div class="mi-price">${fmt(m.price)}</div>
+      </div>`).join('')
+    : `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--ink4);font-size:13px;">Không tìm thấy món nào</div>`;
+}
+
+function addCart(id){
+  const item = menu.find(m=>m.id===id);
+  const ex = cart.find(c=>c.id===id);
+  if(ex) ex.qty++; else cart.push({id, name:item.name, price:item.price, icon:item.icon||'🍽', qty:1, note:''});
+  renderCart(); updateBadges();
+}
+function changeQty(id, d){
+  const i = cart.findIndex(c=>c.id===id);
+  if(i<0)return;
+  cart[i].qty+=d;
+  if(cart[i].qty<=0) cart.splice(i,1);
+  renderCart(); updateBadges();
+}
+function clearCart(){ cart=[]; renderCart(); updateBadges(); }
+
+function updateCartNote(id, val){
+  const c = cart.find(x=>x.id===id);
+  if(c) c.note = val;
+}
+
+function toggleCartNote(id){
+  const wrap = document.getElementById('note-wrap-'+id);
+  if(!wrap) return;
+  const hidden = wrap.style.display === 'none';
+  wrap.style.display = hidden ? 'block' : 'none';
+  if(hidden) wrap.querySelector('input').focus();
+}
+
+function renderCart(){
+  const el = document.getElementById('cart-list');
+  if(!el)return;
+  if(!cart.length){
+    el.innerHTML='<div class="cart-empty"><span>🍽</span>Chưa có món nào được chọn</div>';
+    ['s-sub','s-total','s-disc'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='0đ';});
+    return;
+  }
+  el.innerHTML = cart.map(c=>`
+    <div class="cart-item" style="flex-direction:column;align-items:stretch;gap:0;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="ci-name" style="flex:1;">${c.icon} ${c.name}</div>
+        <div class="qty-ctrl">
+          <div class="qbtn" onclick="changeQty(${c.id},-1)">−</div>
+          <div class="qnum" onclick="openNumpad(${c.id})" style="cursor:pointer;min-width:28px;padding:2px 4px;border-radius:4px;border:1px solid var(--border);background:var(--bg);text-align:center;" title="Nhấn để nhập số lượng">${c.qty}</div>
+          <div class="qbtn" onclick="changeQty(${c.id},1)">+</div>
+        </div>
+        <div class="ci-price">${fmt(c.price*c.qty)}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;">
+        <span class="ci-note-toggle" onclick="toggleCartNote(${c.id})">📝 Ghi chú${c.note ? ' ✔' : ''}</span>
+      </div>
+      <div id="note-wrap-${c.id}" style="display:${c.note?'block':'none'};">
+        <input class="ci-note-input" type="text" placeholder="Ghi chú món này..." value="${c.note||''}"
+          oninput="updateCartNote(${c.id},this.value)">
+      </div>
+    </div>`).join('');
+  const sub = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const discValEl = document.getElementById('disc-val');
+  const discVal = discValEl ? parseFloat(discValEl.value)||0 : 0;
+  const discAmt = discType==='pct' ? Math.round(sub*discVal/100) : Math.min(discVal, sub);
+  const afterDisc = sub - discAmt;
+  const setSafe = (id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  setSafe('s-sub',fmt(sub));
+  setSafe('s-disc', discAmt>0 ? '-'+fmt(discAmt) : '0đ');
+  setSafe('s-total',fmt(afterDisc));
+}
+
+// ── Discount type toggle ──
+function setDiscType(t){
+  discType = t;
+  const pBtn = document.getElementById('disc-pct-btn');
+  const vBtn = document.getElementById('disc-vnd-btn');
+  if(pBtn) pBtn.classList.toggle('active', t==='pct');
+  if(vBtn) vBtn.classList.toggle('active', t==='vnd');
+  // Reset value when switching
+  const inp = document.getElementById('disc-val');
+  if(inp) inp.value = 0;
+  renderCart();
+}
+
+// ── Numpad ──
+let _numpadItemId = null;
+let _numpadVal = '';
+function openNumpad(id){
+  _numpadItemId = id;
+  const item = cart.find(c=>c.id===id);
+  _numpadVal = item ? String(item.qty) : '1';
+  renderNumpad();
+  document.getElementById('numpad-modal').style.display='flex';
+}
+function closeNumpad(){ document.getElementById('numpad-modal').style.display='none'; }
+function numpadKey(k){
+  if(k==='del'){ _numpadVal = _numpadVal.slice(0,-1)||''; }
+  else if(k==='.'){ if(!_numpadVal.includes('.')) _numpadVal+='.'; }
+  else { if(_numpadVal==='0') _numpadVal=k; else _numpadVal+=k; }
+  renderNumpad();
+}
+function numpadAdj(d){
+  const cur = parseInt(_numpadVal)||0;
+  _numpadVal = String(Math.max(1,cur+d));
+  renderNumpad();
+}
+function renderNumpad(){
+  const el = document.getElementById('numpad-display-val');
+  if(el) el.textContent = _numpadVal||'0';
+}
+function confirmNumpad(){
+  const qty = parseInt(_numpadVal)||1;
+  const i = cart.findIndex(c=>c.id===_numpadItemId);
+  if(i>=0){
+    if(qty<=0) cart.splice(i,1);
+    else cart[i].qty = qty;
+  }
+  closeNumpad();
+  renderCart(); updateBadges();
+}
+
+function sendKitchen(){
+  if(!cart.length){toast('⚠️ Chưa chọn món nào!');return;}
+  if(!currentTable){toast('⚠️ Chưa chọn bàn!');return;}
+  // sync customer info from inputs if present
+  ['name','phone','address','note'].forEach(f=>{
+    const el = document.getElementById('cust-'+f);
+    if(el) customerInfo[f] = el.value;
+  });
+  if(!orders[currentTable]) orders[currentTable]=[];
+  const newTicket = {
+    id:Date.now()+'',
+    tableId:currentTable,
+    items:cart.map(c=>({...c,done:false})),
+    time:Date.now(), status:'new',
+    customer: {...customerInfo}
+  };
+  orders[currentTable].push(newTicket);
+  persist(); cart=[]; customerInfo={name:'',phone:'',address:'',note:''};
+  renderCart(); updateBadges();
+  toast('✅ Đã gửi bếp!');
+  // Tự động in phiếu bếp theo danh mục
+  autoPrintTicket(newTicket);
+}
+
+// ──────────────────────────────────────────────
+// KITCHEN VIEW
+// ──────────────────────────────────────────────
+function renderKitchen(){
+  const el = document.getElementById('content');
+  const pending = allTickets().filter(t=>t.status==='new' || t.status==='cooking');
+  const done = allTickets().filter(t=>t.status==='done');
+  el.innerHTML = `
+    <div class="kitchen-bar-header">
+      ${renderPrinterOptions('kitchen', selectedKitchenPrinter)}
+      <button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="showTemplateEditor('kitchen')">✏️ Sửa mẫu in bếp</button>
+    </div>
+    <div class="kitchen-view">
+      <div class="kitchen-column">
+        <div class="section-panel">
+          <div class="section-title">Chờ chế biến</div>
+          <div class="kitchen-list">
+            ${pending.length ? pending.map(kitchenCard).join('') : `<div class="kitchen-empty"><span>🍳</span>Chưa có đơn hàng cần chế biến</div>`}
+          </div>
+        </div>
+      </div>
+      <div class="kitchen-column">
+        <div class="section-panel">
+          <div class="section-title">Đã xong / Chờ cung ứng</div>
+          <div class="kitchen-list">
+            ${done.length ? done.map(doneKitchenCard).join('') : `<div class="kitchen-empty"><span>✅</span>Chưa có đơn hàng đã hoàn thành</div>`}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function kitchenCard(t){
+  const tbl = tables.find(x=>x.id===t.tableId) || {name:'?'};
+  const mins = Math.floor((Date.now()-t.time)/60000);
+  const hot = mins>10;
+  const pill = t.status==='new'?`<span class="status-pill pill-new">🆕 Mới vào</span>`
+             : t.status==='cooking'?`<span class="status-pill pill-cooking">🔥 Đang nấu</span>`
+             : `<span class="status-pill pill-done">✅ Xong</span>`;
+  const nextBtn = t.status==='new'?'Bắt đầu nấu':t.status==='cooking'?'Hoàn thành':'Xong rồi';
+  return `<div class="kt-card">
+    <div class="kt-hd">
+      <div>
+        <div class="kt-tbl">${tbl.name}${t.customer&&t.customer.name?' · '+t.customer.name:''}</div>
+        <div class="kt-sub">${t.items.length} món${t.customer&&t.customer.phone?' · '+t.customer.phone:''}</div>
+        ${t.customer&&t.customer.note?`<div style="font-size:11px;color:var(--amber);margin-top:2px;">📝 ${t.customer.note}</div>`:''}
+      </div>
+      <div class="kt-mins ${hot?'hot':''}">${mins<1?'Vừa vào':mins+'ph'}</div>
+    </div>
+    <div class="kt-body">
+      ${t.items.map((item,i)=>`
+        <label class="kt-item ${item.done?'done':''}">
+          <input type="checkbox" ${item.done?'checked':''} onchange="toggleItem('${t.id}',${i})">
+          <span>${item.qty}× ${item.name}${item.note?`<span style="color:var(--amber);font-size:11px;display:block;margin-left:20px;">📝 ${item.note}</span>`:''}</span>
+          <span class="kt-price">${fmt(item.price*item.qty)}</span>
+        </label>`).join('')}
+    </div>
+    <div class="kt-ft">
+      ${pill}
+      <div class="kt-actions">
+        <button type="button" class="btn btn-sm" onclick="printKitchenTicket('${t.id}')">🖨 In</button>
+        <button type="button" class="btn btn-sm" onclick="nextStatus('${t.id}')">${nextBtn}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function doneKitchenCard(t){
+  const tbl = tables.find(x=>x.id===t.tableId) || {name:'?'};
+  const mins = Math.floor((Date.now()-t.time)/60000);
+  const itemCount = (t.items && t.items.length) ? t.items.length : 0;
+  return `<div class="done-card">
+    <div class="done-card-header">
+      <div>
+        <div class="done-card-title">${tbl.name}</div>
+        <div class="done-card-meta">${itemCount} món</div>
+      </div>
+      <div class="done-card-time">${mins<1?'Vừa vào':mins+'ph'}</div>
+    </div>
+    <div class="done-card-body">
+      ${t.items.map(i=>`<div class="done-card-item">${i.qty}× ${i.name}</div>`).join('')}
+    </div>
+    <div class="done-card-actions">
+      <button type="button" class="btn btn-sm" onclick="printKitchenTicket('${t.id}')">🖨 In</button>
+      <button type="button" class="btn btn-sm" onclick="nextStatus('${t.id}')">Đóng</button>
+    </div>
+  </div>`;
+}
+
+function toggleItem(tid, idx){
+  const ticket = allTickets().find(t=>t.id===tid);
+  if(!ticket)return;
+  ticket.items[idx].done = !ticket.items[idx].done;
+  persist(); renderCurrentView(); updateBadges();
+}
+
+function nextStatus(tid){
+  const ticket = allTickets().find(t=>t.id===tid);
+  if(!ticket)return;
+  if(ticket.status==='new') ticket.status='cooking';
+  else if(ticket.status==='cooking') ticket.status='done';
+  else if(ticket.status==='done') { deleteTicket(tid); return; }
+  persist(); renderCurrentView(); updateBadges();
+}
+
+function deleteTicket(tid){
+  let deleted = false;
+  Object.keys(orders).forEach(tableId=>{
+    const idx = orders[tableId].findIndex(t=>t.id===tid);
+    if(idx>=0){ orders[tableId].splice(idx,1); deleted=true; }
+  });
+  if(deleted){ persist(); renderCurrentView(); updateBadges(); toast('🗑 Đã xóa đơn hàng'); }
+}
+
+// ──────────────────────────────────────────────
+// CASHIER VIEW
+// ──────────────────────────────────────────────
+function renderCashier(){
+  const el = document.getElementById('content');
+  const openTables = tables.filter(t=>status[t.id]&&orders[t.id]&&orders[t.id].length);
+  el.innerHTML=`
+    <div class="cashier-wrap">
+      <div class="orders-panel">
+        <div class="panel-hd">Bàn cần thanh toán (${openTables.length})</div>
+        <div id="cashier-list" style="overflow-y:auto;flex:1"></div>
+      </div>
+      <div class="bill-panel">
+        <div class="bill-hd">
+          <div class="bill-restaurant">🍕 PizzaPOS</div>
+          <div class="bill-sub" id="bill-tbl-info">Chọn bàn để xem hóa đơn</div>
+        </div>
+        <div style="padding:0 14px;display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-sm" style="background:#f4f4f4;color:#333;" onclick="showTemplateEditor('receipt')">✏️ Sửa mẫu in hóa đơn</button>
+        </div>
+        <div class="bill-body" id="bill-body">
+          <div class="bill-empty"><span>🧾</span>Chưa chọn bàn</div>
+        </div>
+        <div id="bill-footer" style="display:none">
+          <div style="padding:0 14px">
+            ${renderPrinterOptions('cashier', selectedCashierPrinter)}
+            <div class="pay-methods">
+              <div class="pay-opt sel" id="po-cash" onclick="setPay('cash')"><span class="po-icon">💵</span>Tiền mặt</div>
+              <div class="pay-opt" id="po-card" onclick="setPay('card')"><span class="po-icon">💳</span>Thẻ</div>
+              <div class="pay-opt" id="po-qr" onclick="setPay('qr')"><span class="po-icon">📱</span>QR Pay</div>
+              <div class="pay-opt" id="po-debt" onclick="setPay('debt')"><span class="po-icon">📄</span>Ghi nợ</div>
+            </div>
+          </div>
+          <div class="bill-ft">
+            <button type="button" class="btn btn-sm" style="margin-right:8px;background:#f4f4f4;color:#333" onclick="printReceipt()">🖨 In hóa đơn</button>
+            <button type="button" class="btn btn-green" style="width:100%;justify-content:center" onclick="checkout()">
+              ✅ Thanh toán
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  const listEl = document.getElementById('cashier-list');
+  if(!openTables.length){
+    listEl.innerHTML=`<div style="text-align:center;padding:40px;color:var(--ink3);font-size:13px">
+      Không có bàn nào cần thanh toán</div>`;
+    return;
+  }
+  listEl.innerHTML = openTables.map(t=>{
+    const total = calcTableTotal(t.id);
+    const tickets = orders[t.id]||[];
+    const itemCount = tickets.reduce((s,tk)=>s+tk.items.reduce((a,i)=>a+i.qty,0),0);
+    return `<div class="order-row ${selectedCashierTable===t.id?'sel':''}" onclick="selectBill(event, ${t.id})">
+      <div>
+        <div class="or-tbl">${t.name}</div>
+        <div class="or-info">${status[t.id].guests} khách · ${itemCount} món · ${elapsed(status[t.id].openTime)}</div>
+      </div>
+      <div class="or-total">${fmt(total)}</div>
+    </div>`;
+  }).join('');
+}
+
+function calcTableTotal(tid){
+  return (orders[tid]||[]).reduce((s,tk)=>s+tk.items.reduce((a,i)=>a+i.price*i.qty,0),0);
+}
+
+function selectBill(e, tid){
+  selectedCashierTable = tid;
+  const tbl = tables.find(t=>t.id===tid);
+  const st = status[tid];
+  document.getElementById('bill-tbl-info').textContent = `${tbl.name} · ${st.guests} khách · ${new Date(st.openTime).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}`;
+
+  const allItems = {};
+  (orders[tid]||[]).forEach(tk=>tk.items.forEach(it=>{
+    if(allItems[it.id]) allItems[it.id].qty+=it.qty;
+    else allItems[it.id]={...it};
+  }));
+  const items = Object.values(allItems);
+  const sub = items.reduce((s,i)=>s+i.price*i.qty,0);
+
+  // Collect customer info from tickets
+  const ticketsList = orders[tid] || [];
+  const firstCust = ticketsList.map(tk=>tk.customer).find(c=>c&&(c.name||c.phone||c.address||c.note));
+
+  document.getElementById('bill-body').innerHTML=`
+    ${firstCust ? `<div style="background:var(--blue-lt);border-radius:var(--r-sm);padding:8px 10px;margin-bottom:10px;font-size:12px;color:var(--blue);">
+      <div style="font-weight:600;margin-bottom:4px;">👤 Thông tin khách hàng</div>
+      ${firstCust.name?`<div>Tên: <strong>${firstCust.name}</strong></div>`:''}
+      ${firstCust.phone?`<div>SĐT: <strong>${firstCust.phone}</strong></div>`:''}
+      ${firstCust.address?`<div>Địa chỉ: ${firstCust.address}</div>`:''}
+      ${firstCust.note?`<div>Ghi chú: ${firstCust.note}</div>`:''}
+    </div>` : ''}
+    ${items.map(i=>`<div class="bill-row"><span>${i.qty}× ${i.name}${i.note?` <em style="color:var(--amber);font-size:11px;">(${i.note})</em>`:''}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('')}
+    <hr class="bill-divider">
+    <div class="bill-row"><span>Tạm tính</span><span>${fmt(sub)}</span></div>
+    <hr class="bill-divider">
+    <div class="bill-total"><span>Tổng cộng</span><span>${fmt(sub)}</span></div>`;
+  document.getElementById('bill-footer').style.display='block';
+
+  // refresh list selection
+  document.querySelectorAll('.order-row').forEach(r=>r.classList.remove('sel'));
+  if(e && e.currentTarget) e.currentTarget.classList.add('sel');
+}
+
+function setPay(m){
+  selectedPayMethod=m;
+  ['cash','card','qr','debt'].forEach(p=>{
+    const el=document.getElementById('po-'+p);
+    if(el) el.classList.toggle('sel',p===m);
+  });
+}
+
+function checkout(){
+  if(!selectedCashierTable){toast('⚠️ Chọn bàn trước!');return;}
+  const tbl = tables.find(t=>t.id===selectedCashierTable);
+  const sub = calcTableTotal(selectedCashierTable);
+  const total = sub;
+  // Gom toàn bộ items của bàn này
+  const tableTickets = (orders[selectedCashierTable] || []);
+  const allItems = tableTickets.flatMap(t=>t.items);
+  paidList.push({
+    tableId: selectedCashierTable,
+    tableName: tbl.name,
+    subtotal: sub,
+    total,
+    time: Date.now(),
+    payMethod: selectedPayMethod,
+    items: allItems,
+    guests: status[selectedCashierTable]?.guests || 0
+  });
+  delete status[selectedCashierTable];
+  delete orders[selectedCashierTable];
+  persist(); selectedCashierTable=null;
+  toast(`✅ Thanh toán ${tbl.name} thành công · ${fmt(total)}`);
+  updateBadges(); renderCashier();
+}
+
+function selectTemplateKind(kind){
+  templateEditorKind = kind;
+  if(currentView === 'templates') renderTemplates();
+}
+
+function renderTemplates(){
+  const el = document.getElementById('content');
+  const kindLabel = templateEditorKind === 'receipt' ? 'Hóa đơn' : 'Phiếu bếp';
+  const previewData = templateEditorKind === 'receipt' ? {
+    tableName:'Bàn 01', guests:'4', payMethod:'Tiền mặt', time:'12:34', printer:selectedCashierPrinter,
+    subtotal:'259.000đ', vat:'25.900đ', total:'284.900đ',
+    items:[{qty:2,name:'Pizza Pepperoni',total:'318.000đ'},{qty:1,name:'Nước ngọt',total:'29.000đ'}]
+  } : {
+    tableName:'Bàn 01', printer:selectedKitchenPrinter, time:'12:34',
+    items:[{qty:2,name:'Pizza Pepperoni',total:'318.000đ'},{qty:1,name:'Nước ngọt',total:'29.000đ'}]
+  };
+  el.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" class="btn ${templateEditorKind==='receipt' ? 'btn-red' : ''}" style="font-size:12px;" onclick="selectTemplateKind('receipt')">Mẫu hóa đơn</button>
+        <button type="button" class="btn ${templateEditorKind==='kitchen' ? 'btn-red' : ''}" style="font-size:12px;" onclick="selectTemplateKind('kitchen')">Mẫu bếp</button>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:300px;">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Chỉnh sửa mẫu in ${kindLabel}</div>
+          <textarea id="template-editor-inline" class="form-input" rows="14" style="width:100%;font-family:Consolas,monospace;white-space:pre-wrap;">${(printTemplates[templateEditorKind]||'').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-red" onclick="saveTemplateInline()">Lưu mẫu</button>
+            <button type="button" class="btn" onclick="renderTemplates()">Hủy</button>
+          </div>
+          ${renderTokenHelp()}
+        </div>
+        <div style="flex:1;min-width:300px;">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Xem thử mẫu</div>
+          <div style="border:1px solid var(--border);border-radius:var(--r);background:var(--surface);padding:14px;overflow:auto;min-height:320px;">${renderTemplate(templateEditorKind, previewData)}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function saveTemplateInline(){
+  const textarea = document.getElementById('template-editor-inline');
+  if(!textarea) return;
+  printTemplates[templateEditorKind] = textarea.value;
+  persist();
+  toast(`✅ Đã lưu mẫu in ${templateEditorKind==='receipt' ? 'hóa đơn' : 'bếp'}`);
+  renderTemplates();
+}
+
+// ──────────────────────────────────────────────
+// REPORTS VIEW
+// ──────────────────────────────────────────────
+// Bộ lọc trang quản lý đơn đã thanh toán
+let ordersMgmtFilter = 'today';
+let ordersMgmtSearch = '';
+
+function renderOrdersMgmt(){
+  const el = document.getElementById('content');
+  const startOfDay = new Date(); startOfDay.setHours(0,0,0,0);
+  const startOfWeek = new Date(startOfDay); startOfWeek.setDate(startOfDay.getDate() - startOfDay.getDay());
+
+  let list = [...paidList].reverse();
+  if(ordersMgmtFilter === 'today') list = list.filter(p => p.time >= startOfDay.getTime());
+  if(ordersMgmtFilter === 'week')  list = list.filter(p => p.time >= startOfWeek.getTime());
+  const q = ordersMgmtSearch.trim().toLowerCase();
+  if(q) list = list.filter(p => (p.tableName||'').toLowerCase().includes(q));
+
+  const totalRevenue = list.reduce((s,p)=>s+(p.total||0), 0);
+
+  el.innerHTML=`
+    <div class="orders-mgmt">
+      <div class="orders-mgmt-top">
+        <div class="orders-mgmt-title">📋 Lịch sử thanh toán</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="text" placeholder="🔍 Tìm tên bàn..." value="${ordersMgmtSearch}"
+            oninput="ordersMgmtSearch=this.value;renderOrdersMgmt()"
+            style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;width:160px;outline:none;">
+          ${['today','week','all'].map(f=>`
+            <button class="btn btn-sm ${ordersMgmtFilter===f?'btn-red':''}" onclick="ordersMgmtFilter='${f}';renderOrdersMgmt()">
+              ${f==='today'?'Hôm nay':f==='week'?'Tuần này':'Tất cả'}
+            </button>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <div class="stat-card" style="flex:1;min-width:140px;padding:12px 16px;">
+          <div class="stat-lbl">Tổng đơn</div>
+          <div class="stat-val" style="font-size:22px;">${list.length}</div>
+        </div>
+        <div class="stat-card" style="flex:1;min-width:140px;padding:12px 16px;">
+          <div class="stat-lbl">Doanh thu</div>
+          <div class="stat-val" style="font-size:22px;color:var(--red)">${fmt(totalRevenue)}</div>
+        </div>
+      </div>
+      ${!list.length ? `<div class="empty-state"><span>📭</span><div>Không có đơn nào trong khoảng này</div></div>` : `
+      <div class="orders-grid">
+        ${list.map((p, i) => paidOrderCard(p, paidList.length - 1 - i)).join('')}
+      </div>`}
+    </div>`;
+}
+
+function paidOrderCard(p, originalIdx){
+  const payLabel = {cash:'Tiền mặt',card:'Thẻ',qr:'QR/CK',debt:'Ghi nợ'}[p.payMethod] || p.payMethod || 'Tiền mặt';
+  const payColor = {cash:'#2e7d32',card:'#1565c0',qr:'#6a1b9a',debt:'#e65100'}[p.payMethod] || '#555';
+  const items = p.items || [];
+  const timeStr = new Date(p.time).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  return `
+    <div class="order-card">
+      <div class="order-card-hd">
+        <div><strong>${p.tableName||'?'}</strong>${p.guests ? ' · '+p.guests+' khách' : ''}</div>
+        <div style="font-size:12px;color:var(--ink3)">${timeStr}</div>
+      </div>
+      <div class="order-card-body">
+        ${items.length
+          ? items.map(i=>`<div class="order-item"><span>${i.qty||1}× ${i.name}</span><span>${fmt((i.price||0)*(i.qty||1))}</span></div>`).join('')
+          : `<div style="font-size:12px;color:var(--ink3);font-style:italic;">Không có chi tiết món</div>`}
+      </div>
+      <div class="order-card-foot">
+        <div class="order-total" style="display:flex;align-items:center;gap:8px;">
+          <span>Tổng: <strong style="color:var(--red)">${fmt(p.total||0)}</strong></span>
+          <span style="font-size:11px;background:${payColor}22;color:${payColor};padding:2px 8px;border-radius:20px;font-weight:600;">${payLabel}</span>
+        </div>
+        <div class="order-actions">
+          <button class="btn btn-sm" style="color:var(--red);border-color:var(--red-mid);" onclick="confirmDeletePaid(${originalIdx})">🗑 Xóa</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function confirmDeletePaid(idx){
+  if(!confirm('Xóa đơn đã thanh toán này? Thao tác không thể hoàn tác.')) return;
+  paidList.splice(idx, 1);
+  persist();
+  renderOrdersMgmt();
+  toast('🗑 Đã xóa đơn');
+}
+
+function confirmDeleteTicket(tid){
+  const ticket = allTickets().find(t=>t.id===tid);
+  if(!ticket) return;
+  const tbl = tables.find(x=>x.id===ticket.tableId) || {name:'?'};
+  if(confirm(`Xóa đơn hàng của ${tbl.name}? Thao tác này không thể hoàn tác.`)) deleteTicket(tid);
+}
+
+function renderReports(){
+  const el = document.getElementById('content');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const todayPaid = paidList.filter(p=>p.time>=today.getTime());
+  const totalRev = todayPaid.reduce((s,p)=>s+p.total,0);
+  const bills = todayPaid.length;
+  const avg = bills ? Math.round(totalRev/bills) : 0;
+  const occupiedNow = Object.keys(status).length;
+
+  // ── Doanh thu thực 7 ngày gần nhất ──
+  const days=['T2','T3','T4','T5','T6','T7','CN'];
+  const realRevs = Array(7).fill(0);
+  const now = Date.now();
+  paidList.forEach(p=>{
+    const diffDays = Math.floor((now - p.time) / 86400000);
+    if(diffDays < 7){
+      const d = new Date(p.time).getDay(); // 0=CN,1=T2,...
+      const idx = d === 0 ? 6 : d - 1;    // CN→6, T2→0 ... T7→5
+      realRevs[idx] += (p.total||0);
+    }
+  });
+  const maxRev = Math.max(...realRevs, 1);
+
+  // ── So sánh hôm nay vs hôm qua ──
+  const yesterday = new Date(today); yesterday.setDate(today.getDate()-1);
+  const yesterdayPaid = paidList.filter(p=>p.time>=yesterday.getTime()&&p.time<today.getTime());
+  const yesterdayRev = yesterdayPaid.reduce((s,p)=>s+(p.total||0),0);
+  let trendNote = '';
+  if(yesterdayRev > 0){
+    const pct = Math.round((totalRev - yesterdayRev) / yesterdayRev * 100);
+    trendNote = (pct >= 0 ? `+${pct}%` : `${pct}%`) + ' so hôm qua';
+  } else {
+    trendNote = bills > 0 ? 'Chưa có dữ liệu hôm qua' : 'Chưa có đơn hôm nay';
+  }
+
+  // ── Top món bán chạy thực từ paidList ──
+  const itemMap = {};
+  paidList.filter(p=>p.time>=today.getTime()-86400000*7).forEach(p=>{
+    (p.items||[]).forEach(it=>{
+      const key = it.name;
+      if(!itemMap[key]) itemMap[key] = {name:it.name, qty:0, rev:0, icon:'🍽'};
+      itemMap[key].qty += (it.qty||1);
+      itemMap[key].rev += (it.price||0)*(it.qty||1);
+      // lấy icon từ menu nếu có
+      const mi = menu.find(m=>m.name===it.name);
+      if(mi) itemMap[key].icon = mi.icon||'🍽';
+    });
+  });
+  const topItems = Object.values(itemMap).sort((a,b)=>b.qty-a.qty).slice(0,8);
+  const hasTopData = topItems.length > 0;
+
+  el.innerHTML=`
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-lbl">Doanh thu hôm nay</div><div class="stat-val" style="color:var(--red)">${fmt(totalRev)}</div><div class="stat-note">${trendNote}</div></div>
+      <div class="stat-card"><div class="stat-lbl">Số hóa đơn</div><div class="stat-val">${bills}</div><div class="stat-note">đã thanh toán</div></div>
+      <div class="stat-card"><div class="stat-lbl">TB / hóa đơn</div><div class="stat-val">${fmt(avg)}</div><div class="stat-note">giá trị trung bình</div></div>
+      <div class="stat-card"><div class="stat-lbl">Bàn đang phục vụ</div><div class="stat-val">${occupiedNow}</div><div class="stat-note">/ ${tables.length} bàn</div></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Doanh thu 7 ngày gần nhất</div>
+      ${maxRev <= 1 ? `<div style="text-align:center;padding:30px;color:var(--ink4);font-size:13px">📊 Chưa có dữ liệu thanh toán</div>` : `
+      <div class="bar-wrap">
+        ${days.map((d,i)=>`<div class="bar-col">
+          <div style="font-size:10px;color:var(--ink3);margin-bottom:2px">${realRevs[i]>0?fmt(realRevs[i]).replace('đ',''):''}</div>
+          <div class="bar-fill" style="height:${Math.round(realRevs[i]/maxRev*90)+4}px;opacity:${realRevs[i]>0?'.8':'.2'}"></div>
+          <div class="bar-lbl">${d}</div>
+        </div>`).join('')}
+      </div>`}
+    </div>
+    <div class="top-card">
+      <div class="chart-title">Top món bán chạy <span style="font-size:11px;color:var(--ink3);font-weight:400">(7 ngày qua)</span></div>
+      ${!hasTopData
+        ? `<div style="text-align:center;padding:30px;color:var(--ink4);font-size:13px">🍽 Chưa có dữ liệu món bán ra</div>`
+        : topItems.map((it,i)=>`<div class="top-row">
+            <div class="top-rank">${i+1}</div>
+            <div class="top-name">${it.icon} ${it.name}</div>
+            <div class="top-qty">${it.qty} phần</div>
+            <div class="top-rev">${fmt(it.rev)}</div>
+          </div>`).join('')
+      }
+    </div>`;
+}
+
+// ──────────────────────────────────────────────
+// MENU MGMT
+// ──────────────────────────────────────────────
+function renderMenuMgmt(){
+  const el = document.getElementById('content');
+  const cats = ['Tất cả', ...new Set(menu.map(m=>m.cat))];
+  el.innerHTML=`
+    <div class="mgmt-toolbar">
+      ${cats.map(c=>`<div class="cat-btn ${c===currentCat?'active':''}" onclick="mgmtCat('${c}')">${c}</div>`).join('')}
+      <div style="margin-left:auto;font-size:12px;color:var(--ink3)">${menu.filter(m=>m.show).length} món hiển thị / ${menu.length} tổng</div>
+    </div>
+    <div class="mgmt-grid">
+      ${(currentCat==='Tất cả'?menu:menu.filter(m=>m.cat===currentCat)).map(m=>`
+        <div class="mg-item ${!m.show?'opacity-50':''}">
+          <div class="mg-icon">${m.icon||'🍽'}</div>
+          <div class="mg-name">${m.name}</div>
+          <div class="mg-cat">${m.cat}</div>
+          <div class="mg-price">${fmt(m.price)}</div>
+          <div class="mg-actions">
+            <button class="btn btn-sm" style="flex:1;justify-content:center" onclick="editItem(${m.id})">✏️ Sửa</button>
+            <button class="btn btn-sm" style="justify-content:center" onclick="toggleShow(${m.id})" title="${m.show?'Ẩn':'Hiện'}">${m.show?'👁':'🚫'}</button>
+            <button class="btn btn-sm" style="justify-content:center;color:var(--red)" onclick="deleteItem(${m.id})" title="Xóa">🗑</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function mgmtCat(c){ currentCat=c; renderMenuMgmt(); }
+
+function showAddItem(){
+  editItemId=null;
+  document.getElementById('mi-modal-title').textContent='Thêm món mới';
+  document.getElementById('mi-name').value='';
+  document.getElementById('mi-price').value='';
+  document.getElementById('mi-desc').value='';
+  document.getElementById('mi-icon').value='🍕';
+  const cats=[...new Set(menu.map(m=>m.cat)),'Mới...'];
+  document.getElementById('mi-cat').innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+  document.getElementById('modal-item').style.display='flex';
+}
+function editItem(id){
+  editItemId=id;
+  const m=menu.find(x=>x.id===id);
+  document.getElementById('mi-modal-title').textContent='Sửa món';
+  document.getElementById('mi-name').value=m.name;
+  document.getElementById('mi-price').value=m.price;
+  document.getElementById('mi-desc').value=m.desc||'';
+  document.getElementById('mi-icon').value=m.icon||'🍕';
+  const cats=[...new Set(menu.map(x=>x.cat))];
+  document.getElementById('mi-cat').innerHTML=cats.map(c=>`<option ${c===m.cat?'selected':''}>${c}</option>`).join('');
+  document.getElementById('modal-item').style.display='flex';
+}
+function saveItem(){
+  const name=document.getElementById('mi-name').value.trim();
+  const price=parseInt(document.getElementById('mi-price').value)||0;
+  const cat=document.getElementById('mi-cat').value;
+  const desc=document.getElementById('mi-desc').value.trim();
+  const icon=document.getElementById('mi-icon').value.trim()||'🍽';
+  if(!name||!price){toast('⚠️ Nhập đủ tên và giá!');return;}
+  if(editItemId){
+    const m=menu.find(x=>x.id===editItemId);
+    Object.assign(m,{name,price,cat,desc,icon});
+  } else {
+    menu.push({id:Date.now(),name,price,cat,desc,icon,show:true});
+  }
+  persist(); closeModal('modal-item'); renderMenuMgmt(); toast('✅ Đã lưu!');
+}
+function toggleShow(id){
+  const m=menu.find(x=>x.id===id);
+  m.show=!m.show; persist(); renderMenuMgmt();
+}
+function deleteItem(id){
+  if(!confirm('Xóa món này?'))return;
+  menu=menu.filter(x=>x.id!==id); persist(); renderMenuMgmt(); toast('🗑 Đã xóa!');
+}
+
+// ──────────────────────────────────────────────
+// IMPORT EXCEL
+// ──────────────────────────────────────────────
+function renderImport(){
+  const el = document.getElementById('content');
+  el.innerHTML=`
+    <div class="import-banner">
+      <div class="ib-icon">📋</div>
+      <div class="ib-text">
+        <strong>Cập nhật sơ đồ bàn và menu qua file Excel</strong>
+        Upload file Excel đúng định dạng để cập nhật tự động. Tải file mẫu ở nút phía trên góc phải.
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+      <div style="background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:16px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px">📋 Sheet Danh sách bàn</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.8">
+          • <b>Cột A</b>: Tên bàn (Bàn 1, Mang về 1...)<br>
+          • <b>Cột B</b>: Ghi chú<br>
+          • <b>Cột C</b>: Khu vực<br>
+          • <b>Cột D</b>: Số ghế<br>
+          • <b>Cột E</b>: Trạng thái<br>
+          • <b>Cột F</b>: Số thứ tự (dùng làm ID)
+        </div>
+      </div>
+      <div style="background:var(--surface);border-radius:var(--r);border:1px solid var(--border);padding:16px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px">🍕 Sheet Danh sách sản phẩm</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.8">
+          • <b>Cột A</b>: Loại hàng<br>
+          • <b>Cột C</b>: Nhóm (danh mục)<br>
+          • <b>Cột D</b>: Mã hàng<br>
+          • <b>Cột E</b>: Tên món<br>
+          • <b>Cột G</b>: Giá bán (VNĐ)
+        </div>
+      </div>
+    </div>
+
+    <div class="drop-area" id="drop-area" onclick="document.getElementById('file-input').click()"
+      ondragover="event.preventDefault();this.classList.add('drag')"
+      ondragleave="this.classList.remove('drag')"
+      ondrop="handleDrop(event)">
+      <div class="drop-icon">📂</div>
+      <div class="drop-text">Nhấn để chọn file hoặc kéo thả vào đây</div>
+      <div class="drop-sub">Chỉ nhận file .xlsx · Tự động nhận dạng sheet và cấu trúc cột</div>
+    </div>
+    <input type="file" id="file-input" accept=".xlsx" onchange="importExcel(this.files[0])">
+
+    <div id="import-result" style="margin-top:16px"></div>`;
+}
+
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('drop-area').classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if(file && file.name.endsWith('.xlsx')) importExcel(file);
+  else toast('⚠️ Chỉ nhận file .xlsx!');
+}
+
+function importExcel(file){
+  if(!file)return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const wb = XLSX.read(e.target.result, {type:'binary'});
+      let tableCount=0, menuCount=0, errors=[];
+
+      // Tìm sheet bàn: ưu tiên tên chuẩn, fallback tìm sheet có "ban" hoặc "phong"
+      const findSheet = (names, keywords) => {
+        for(const n of names){ if(wb.Sheets[n]) return wb.Sheets[n]; }
+        const sheetNames = wb.SheetNames;
+        for(const sn of sheetNames){
+          const snL = sn.toLowerCase().replace(/[_\-\s]/g,'');
+          if(keywords.some(k => snL.includes(k))) return wb.Sheets[sn];
+        }
+        return null;
+      };
+
+      // === SO_DO_BAN ===
+      // Cột file thực tế: [0]=Tên bàn, [1]=Ghi chú, [2]=Khu vực, [3]=Số ghế, [4]=Trạng thái, [5]=Số thứ tự
+      const ws1 = findSheet(['So_Do_Ban','SoDoBan'], ['sodoban','danhsachphong','phongban','table']);
+      if(ws1){
+        const rows = XLSX.utils.sheet_to_json(ws1, {header:1, defval:''});
+        const newTables=[];
+        // Tìm hàng bắt đầu dữ liệu (bỏ qua header)
+        let startRow = 1;
+        for(let r=0;r<Math.min(5,rows.length);r++){
+          const cell = String(rows[r][0]||'').toLowerCase();
+          if(cell.includes('tên') || cell.includes('ten') || cell.includes('ban') || cell === 'id') { startRow=r+1; break; }
+        }
+        for(let r=startRow;r<rows.length;r++){
+          const row=rows[r];
+          const tenBan = String(row[0]||'').trim();
+          if(!tenBan) continue;
+          // Số thứ tự ở cột 5, dùng làm id
+          const soThuTu = parseInt(row[5]);
+          const id = !isNaN(soThuTu) && soThuTu>0 ? soThuTu : (r - startRow + 1);
+          const khuVuc = String(row[2]||'Trong nhà').trim() || 'Trong nhà';
+          const soGhe  = parseInt(row[3]) || 4;
+          // Phân loại khu vực: Mang về / Ship thành nhóm riêng
+          const zone = tenBan.toLowerCase().includes('mang về') ? 'Mang về'
+                     : tenBan.toLowerCase().includes('ship')    ? 'Ship'
+                     : khuVuc;
+          newTables.push({
+            id, name: tenBan,
+            zone, cap: soGhe,
+            type: 'Vuông', note: String(row[1]||''),
+            x: (tableCount % 6) + 1,
+            y: Math.floor(tableCount / 6) + 1
+          });
+          tableCount++;
+        }
+        if(newTables.length) tables=newTables;
+      } else errors.push('Không tìm thấy sheet danh sách bàn');
+
+      // === MENU ===
+      // Cột file thực tế: [0]=Loại hàng, [1]=Loại tp, [2]=Nhóm, [3]=Mã hàng, [4]=Tên hàng,
+      //                   [5]=Giá vốn, [6]=Giá bán, [7]=Tồn kho, ...
+      const ws2 = findSheet(['Menu','DanhSachSanPham'], ['menu','sanpham','mon','item','product']);
+      if(ws2){
+        const rows = XLSX.utils.sheet_to_json(ws2, {header:1, defval:''});
+        const newMenu=[];
+        // Tìm hàng header
+        let startRow2 = 1;
+        for(let r=0;r<Math.min(6,rows.length);r++){
+          const cells = rows[r].map(c=>String(c||'').toLowerCase());
+          if(cells.some(c=>c.includes('tên') || c.includes('ten mon') || c.includes('mã hàng') || c==='id')){ startRow2=r+1; break; }
+        }
+        let autoId=1;
+        for(let r=startRow2;r<rows.length;r++){
+          const row=rows[r];
+          // Tên món ở cột 4 (index 4)
+          const tenMon = String(row[4]||'').trim();
+          if(!tenMon) continue;
+          // Bỏ qua các dòng không phải món ăn (Hàng hóa / Dịch vụ)
+          const loai = String(row[0]||'').toLowerCase();
+          // Giá bán ở cột 6 (index 6), nếu 0 thử cột 5
+          let price = parseInt(row[6]);
+          if(!price || isNaN(price)) price = parseInt(row[5]);
+          if(!price || isNaN(price) || price <= 0){ continue; } // bỏ món không có giá
+          // Nhóm (danh mục) ở cột 2 (index 2)
+          const nhom = String(row[2]||'').trim();
+          // Map nhóm sang danh mục menu
+          const catMap = {
+            'pizza':'Pizza','đồ ăn':'Đồ ăn','đồ uống':'Đồ uống','combo':'Combo',
+            'khai vị':'Khai vị','tráng miệng':'Tráng miệng','mì':'Mì ống',
+            'thêm':'Thêm vị','phần thêm':'Thêm vị'
+          };
+          let cat = 'Khác';
+          const nhomL = nhom.toLowerCase();
+          for(const [k,v] of Object.entries(catMap)){ if(nhomL.includes(k)){cat=v;break;} }
+          if(cat==='Khác' && nhom) cat = nhom;
+          // Mã hàng ở cột 3 dùng làm id, nếu không có dùng autoId
+          const maHang = String(row[3]||'').replace(/\D/g,'');
+          const id = maHang ? (parseInt(maHang)||autoId) : autoId;
+          // Icon theo danh mục
+          const iconMap = {'Pizza':'🍕','Đồ ăn':'🍽','Đồ uống':'🥤','Combo':'🎁',
+            'Khai vị':'🥗','Tráng miệng':'🍰','Mì ống':'🍝','Thêm vị':'➕'};
+          newMenu.push({
+            id, name: tenMon,
+            cat, price,
+            desc: '', icon: iconMap[cat]||'🍽',
+            show: true
+          });
+          menuCount++;
+          autoId++;
+        }
+        if(newMenu.length) menu=newMenu;
+      } else errors.push('Không tìm thấy sheet danh sách món');
+
+      persist();
+      const resultEl=document.getElementById('import-result');
+      if(errors.length){
+        resultEl.innerHTML=`
+          <div style="background:#FFF8E6;border:1px solid #F0D080;border-radius:var(--r);padding:14px;font-size:13px">
+            <div style="font-weight:600;color:var(--amber);margin-bottom:8px">⚠️ Import hoàn tất với ${errors.length} cảnh báo</div>
+            <div style="color:var(--ink2)">✅ Cập nhật: ${tableCount} bàn · ${menuCount} món</div>
+            <div style="margin-top:8px;color:var(--amber);font-size:12px">${errors.map(e=>`• ${e}`).join('<br>')}</div>
+          </div>`;
+      } else {
+        resultEl.innerHTML=`
+          <div style="background:var(--green-lt);border:1px solid #A8DFC0;border-radius:var(--r);padding:14px;font-size:13px">
+            <div style="font-weight:600;color:var(--green);margin-bottom:4px">✅ Import thành công!</div>
+            <div style="color:var(--ink2)">Đã cập nhật <b>${tableCount} bàn</b> và <b>${menuCount} món ăn</b> từ file <b>${file.name}</b></div>
+          </div>`;
+      }
+      toast(`✅ Đã import ${tableCount} bàn, ${menuCount} món!`);
+    } catch(err){
+      document.getElementById('import-result').innerHTML=`
+        <div style="background:#FDF0EE;border:1px solid var(--red-mid);border-radius:var(--r);padding:14px;font-size:13px;color:var(--red)">
+          ❌ Lỗi đọc file: ${err.message}<br>
+          <span style="font-size:12px">Kiểm tra lại file Excel có đúng format không.</span>
+        </div>`;
+    }
+  };
+  reader.readAsBinaryString(file);
+}
+
+// ──────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────
+async function initApp(){
+  await loadState();
+  nav('tables');
+  updateBadges();
+}
+
+initApp();
+</script>
+
+<!-- NUMPAD MODAL -->
+<div id="numpad-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center;z-index:9999;" onclick="if(event.target===this)closeNumpad()">
+  <div class="numpad-box">
+    <div class="numpad-header">
+      <span class="numpad-label">Số lượng</span>
+      <div class="numpad-display">
+        <div class="numpad-minus" onclick="numpadAdj(-1)">−</div>
+        <div class="numpad-val" id="numpad-display-val">1</div>
+        <div class="numpad-plus" onclick="numpadAdj(1)">+</div>
+      </div>
+    </div>
+    <div class="numpad-grid">
+      <div class="npk" onclick="numpadKey('7')">7</div>
+      <div class="npk" onclick="numpadKey('8')">8</div>
+      <div class="npk" onclick="numpadKey('9')">9</div>
+      <div class="npk" onclick="numpadKey('4')">4</div>
+      <div class="npk" onclick="numpadKey('5')">5</div>
+      <div class="npk" onclick="numpadKey('6')">6</div>
+      <div class="npk" onclick="numpadKey('1')">1</div>
+      <div class="npk" onclick="numpadKey('2')">2</div>
+      <div class="npk" onclick="numpadKey('3')">3</div>
+      <div class="npk" onclick="numpadKey('.')">.</div>
+      <div class="npk" onclick="numpadKey('0')">0</div>
+      <div class="npk del" onclick="numpadKey('del')">⌫</div>
+    </div>
+    <div class="numpad-actions">
+      <div class="npbtn npbtn-ok" onclick="confirmNumpad()">Xong</div>
+      <div class="npbtn npbtn-cancel" onclick="closeNumpad()">Bỏ qua</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
